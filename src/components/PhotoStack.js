@@ -26,7 +26,7 @@ export default function PhotoStack({ photos }) {
   return (
     <div className={styles.photoMainWrap}>
       <div className={styles.photoMainFrame}>
-        <div className={styles.photoMainImage} style={{ aspectRatio: aspect }}>
+        <div className={styles.photoMainImage} style={{ aspectRatio: aspect, '--ar': aspect }}>
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.div
               key={index}

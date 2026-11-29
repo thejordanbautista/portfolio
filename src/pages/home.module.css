@@ -562,7 +562,11 @@
 
 .photoMainImage {
   position: relative;
-  width: min(58vh, 520px, 90vw);
+  /* Size by height as well as width: a tall photo at full width used to
+     run under the bottom nav and push the caption below the fold on
+     laptop screens. 340px reserves room for the heading, caption, and nav. */
+  width: min(520px, 90vw, calc((100vh - 340px) * var(--ar, 1)));
+  width: min(520px, 90vw, calc((100dvh - 340px) * var(--ar, 1)));
   aspect-ratio: 1 / 1;
   border-radius: 20px;
   overflow: hidden;

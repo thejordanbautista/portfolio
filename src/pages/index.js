@@ -426,7 +426,7 @@ export default function Home() {
                   GitHub
                 </a>
                 <a
-                  href="https://docs.google.com/document/d/1vRwGQD6IE-VjJ4MbXfKq63StZ0l841JIrot1klLieUM/edit?usp=sharing"
+                  href="https://drive.google.com/file/d/1ngMmuh321s3J14ZSPBOYzY3QjlQC_y7y/view?usp=sharing"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.contactLink}
