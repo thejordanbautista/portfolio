@@ -8,13 +8,13 @@ import FleaMarketImg from '../images/jordan-fleamarket.jpg';
 import UmgInternImg from '../images/umgintern.jpg';
 import AccessibilityImg from '../images/accessibility-checker.png';
 import YoungMeImg from '../images/young-me-laptop.jpg';
-import MexicoGameImg from '../images/mexico-game-2.jpg';
-import BrotherhoodImg from '../images/brotherhood.jpg';
-import DrWeddingImg from '../images/dr-wedding-scooter.jpg';
-import TokyoShoppingImg from '../images/tokyo-shopping.jpg';
-import WahlidsCartImg from '../images/wahlids-cart.jpg';
-import HsfPanelImg from '../images/hsf-panel.jpg';
-import EsriUcImg from '../images/esri-uc-2026.jpg';
+import MexicoGameImg from '../images/mexico-game-2-web.jpg';
+import BrotherhoodImg from '../images/brotherhood-web.jpg';
+import DrWeddingImg from '../images/dr-wedding-scooter-web.jpg';
+import TokyoShoppingImg from '../images/tokyo-shopping-web.jpg';
+import WahlidsCartImg from '../images/wahlids-cart-web.jpg';
+import HsfPanelImg from '../images/hsf-panel-web.jpg';
+import EsriUcImg from '../images/esri-uc-2026-web.jpg';
 import DropTheMapImg from '../images/drop-the-map.png';
 import MixdroLogoImg from '../images/mixdro-logo.png';
 import PhotoStack from '../components/PhotoStack';
@@ -99,13 +99,62 @@ const sections = [
 ];
 
 /* ── Content ── */
+/* Public-safe wording: no pricing, internal counts, or proposal details. */
+const experience = [
+  {
+    company: 'Arellano Associates',
+    role: 'Technology Solutions Analyst',
+    dates: 'Sept 2026 – Present',
+    prior: 'Technology Coordinator, Sept 2024 – Sept 2026',
+    highlights: [
+      'Built Arellano Insight, an in-house public engagement platform that replaced a third-party vendor and became a new service offering. Project sites give the public a map with defined project areas, custom engagement modes, geocoded comments, and built-in translation.',
+      'Led the firm-wide rollout of a new AI platform, onboarding every employee in 1-on-1 sessions, then built custom skills and scheduled automations on top of it.',
+      'Rebuilt the firm’s project history database, consolidating decades of past projects from separate spreadsheets into one searchable source.',
+    ],
+    tags: ['TypeScript', 'Mapbox', 'Supabase', 'AI automation'],
+  },
+  {
+    company: 'Pepperdine University',
+    role: 'Technology Trainer, IT Training',
+    dates: 'Sept 2023 – Sept 2024',
+    highlights: [
+      'Designed and taught an 8-session generative AI course for 200+ staff and faculty, leading the university’s AI literacy push.',
+      'Led 70% of the IT training team’s staff sessions in one year, covering generative AI, internal software, and technology change.',
+    ],
+    tags: ['Generative AI', 'Training'],
+  },
+  {
+    company: 'Universal Music Group',
+    role: 'Software Engineer Intern',
+    dates: 'Summer 2022',
+    highlights: [
+      'Migrated 3 artist sites from Drupal to WordPress without access to the original source code, rebuilding all styling from scratch.',
+      'Shipped in 3 weeks against a 5-week plan after passing accessibility, mobile, and SEO review.',
+    ],
+    tags: ['WordPress', 'HTML/CSS', 'JavaScript'],
+  },
+];
+
 const projects = [
+  {
+    badge: 'Open Source',
+    title: 'coplanla',
+    description:
+      "A free public directory of LA County public projects: what's planned, where, and the next public meeting or comment deadline. A daily job pulls from official notices, keeps history when meetings move, and flags anything new for review. Every fact links to its source.",
+    shortDescription: 'LA County public projects, mapped daily.',
+    tech: ['Python', 'Mapbox', 'GitHub Actions'],
+    demo: 'https://thejordanbautista.github.io/civicLA/',
+    accent: 'Civic Tech',
+    image: null,
+    imageAlt: 'coplanla home page with search, upcoming meetings, and project map',
+    linkLabel: 'Visit Site',
+  },
   {
     badge: 'Personal Project',
     title: 'Drop The Map',
     description:
-      'An AI mapping platform: describe the data you want in plain English, and it finds the sources, builds the layers, and renders an interactive map in seconds. No GIS degree required.',
-    shortDescription: 'Describe it. AI builds the map.',
+      'An AI map builder: describe the map you want in plain English and it generates an interactive, publishable map. The AI edits a validated map spec instead of writing raw code, so every change is explainable and reversible.',
+    shortDescription: 'Plain-English prompts into interactive maps.',
     tech: ['Next.js', 'Mapbox', 'AI/LLM'],
     demo: null,
     accent: 'AI Mapping Software',
@@ -133,7 +182,7 @@ const projects = [
     description:
       'A POS and inventory management system built for my own vintage resell business, tracking stock, pricing, and event prep across LA flea markets.',
     shortDescription: 'POS and inventory system for resellers.',
-    tech: ['React Native', 'Firebase'],
+    tech: ['React Native', 'Node/Express', 'MongoDB'],
     demo: 'https://github.com/thejordanbautista/inventory-management',
     accent: 'Vintage Resell',
     image: FleaMarketImg,
@@ -219,12 +268,21 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>Jordan Bautista-Lazo | Solutions Analyst & Forward Deployed Engineer</title>
+        <title>Jordan Bautista-Lazo | Technology Solutions Analyst, Software & GIS</title>
         <meta
           name="description"
-          content="Personal site of Jordan Bautista-Lazo, a solutions analyst and forward deployed engineer based in Los Angeles."
+          content="Personal site of Jordan Bautista-Lazo, a technology solutions analyst building software, GIS, and AI tools in Los Angeles."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="canonical" href="https://jordanbautistalazo.com/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://jordanbautistalazo.com/" />
+        <meta property="og:title" content="Jordan Bautista-Lazo | Technology Solutions Analyst, Software & GIS" />
+        <meta
+          property="og:description"
+          content="Software, GIS, and AI tools built for real teams. Based in Los Angeles."
+        />
+        <meta name="twitter:card" content="summary" />
       </Head>
 
       <div className={styles.grain} aria-hidden="true" />
@@ -254,7 +312,7 @@ export default function Home() {
               </motion.h1>
 
               <motion.p variants={fadeUp} className={styles.heroRole}>
-                Solutions Analyst · Forward Deployed Engineer
+                Technology Solutions Analyst at Arellano Associates
               </motion.p>
 
               <motion.p variants={fadeUp} className={styles.heroBio}>
@@ -262,7 +320,7 @@ export default function Home() {
                 platforms, web apps, and the automation behind them. My
                 background spans engineering, civic infrastructure, and
                 business, so I can scope what a client needs and build it
-                myself.
+                myself. Next up: Forward Deployed and Solutions Engineering.
               </motion.p>
 
               <motion.div variants={fadeUp} className={styles.heroCta}>
@@ -301,7 +359,7 @@ export default function Home() {
               About
             </motion.p>
             <motion.h2 variants={fadeUp} className={`${styles.sectionTitle} ${styles.sectionTitleCentered}`}>
-              A few of my<br />favorite moments.
+              Off the clock.
             </motion.h2>
 
             <motion.div variants={fadeUp}>
@@ -319,10 +377,39 @@ export default function Home() {
             animate={active === 2 ? 'show' : 'hidden'}
           >
             <motion.p variants={fadeUp} className={styles.sectionLabel}>
-              Projects
+              Work
             </motion.p>
             <motion.h2 variants={fadeUp} className={styles.sectionTitle}>
-              What I've been building.
+              Experience
+            </motion.h2>
+
+            <motion.ol variants={stagger} className={styles.expList}>
+              {experience.map((job) => (
+                <motion.li key={job.company} variants={fadeUp} className={styles.expItem}>
+                  <div className={styles.expHead}>
+                    <h3 className={styles.expCompany}>{job.company}</h3>
+                    <p className={styles.expRole}>{job.role}</p>
+                    <p className={styles.expDates}>{job.dates}</p>
+                    {job.prior && <p className={styles.expPrior}>Previously {job.prior}</p>}
+                  </div>
+                  <div className={styles.expBody}>
+                    <ul className={styles.expHighlights}>
+                      {job.highlights.map((h) => (
+                        <li key={h}>{h}</li>
+                      ))}
+                    </ul>
+                    <div className={styles.techList}>
+                      {job.tags.map((t) => (
+                        <span key={t} className={styles.techTag}>{t}</span>
+                      ))}
+                    </div>
+                  </div>
+                </motion.li>
+              ))}
+            </motion.ol>
+
+            <motion.h2 variants={fadeUp} className={`${styles.sectionTitle} ${styles.subTitle}`}>
+              Projects
             </motion.h2>
 
             <motion.div variants={stagger} className={styles.projectGrid}>
@@ -393,11 +480,11 @@ export default function Home() {
               Contact
             </motion.p>
             <motion.h2 variants={fadeUp} className={styles.sectionTitleLg}>
-              Let's <span className={styles.heroAccent}>connect.</span>
+              Email is <span className={styles.heroAccent}>fastest.</span>
             </motion.h2>
             <motion.p variants={fadeUp} className={styles.contactSub}>
-              Open to Solutions Engineering, Forward Deployed Engineering, and GIS roles.
-              Reach out if you're hiring or building something worth talking about.
+              I'm looking for Solutions and Forward Deployed Engineering roles, especially
+              work where GIS or AI meets real users.
             </motion.p>
 
             <motion.div variants={fadeUp} className={styles.contactCtaRow}>
@@ -453,6 +540,14 @@ export default function Home() {
             {s.label}
           </button>
         ))}
+        <a
+          href="https://drive.google.com/file/d/1ngMmuh321s3J14ZSPBOYzY3QjlQC_y7y/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${styles.navDot} ${styles.navResume}`}
+        >
+          Résumé ↗
+        </a>
       </nav>
     </>
   );

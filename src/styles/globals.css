@@ -70,3 +70,23 @@ button {
   background: var(--accent);
   color: var(--bg);
 }
+
+/* Keyboard users need to see where they are. Mouse clicks stay clean
+   because :focus-visible only fires for keyboard focus. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Respect the OS "reduce motion" setting for CSS transitions.
+   Framer Motion animations are handled by MotionConfig in _app.js. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

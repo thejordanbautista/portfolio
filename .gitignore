@@ -44,3 +44,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local resume copies (never commit: contain phone number)
+/Jordan_Bautista-Lazo_*
