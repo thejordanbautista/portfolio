@@ -1,44 +1,49 @@
-# jordanbautistalazo.com
+# Jordan Bautista-Lazo
 
-Personal site for Jordan Bautista-Lazo, Technology Solutions Analyst at Arellano Associates. Live at [jordanbautistalazo.com](https://jordanbautistalazo.com).
+[Personal site](https://jordanbautistalazo.com/) for my work in software, mapping, and public engagement, plus a photo album and ways to stay in touch.
 
-## Stack
+## Run locally
 
-- **Next.js 14** (pages router) with static export (`output: 'export'`). No server, so the site can be hosted anywhere as plain files.
-- **React 18** and **Framer Motion** for section transitions and the photo viewer.
-- **CSS Modules** with theme tokens in `src/styles/globals.css`.
-- **next-themes** for the theme attribute (dark by default).
+Use Node 22 or 24 and npm. The lockfile pins the versions used in CI.
 
-## Structure
-
-```
-src/
-  pages/
-    index.js          Single-page site: Home, About, Work, Contact sections
-    home.module.css   Styles for the main page
-    _app.js           Theme provider, font, reduced-motion config
-    dev/              Small experiments (not linked from the main nav)
-  components/
-    PhotoStack.js     About-section photo viewer
-  images/             Photos and project images
-  styles/globals.css  Theme tokens, reset, focus and reduced-motion rules
-public/               CNAME, robots.txt, sitemap.xml
+```sh
+npm ci
+npm run dev
 ```
 
-## Design decisions
+Open [localhost:3000](http://localhost:3000). Stop the dev server before using the same port for the production preview.
 
-- **One page, four sections.** Sections swap in place instead of scrolling, navigated by the bottom bar, arrow keys, or swipe. The Résumé link lives in that bar so it's always one click away.
-- **Images are unoptimized at build time.** Static export can't use Next's on-demand image optimizer, so images should be resized and compressed before they're added to `src/images`.
-- **Accessibility.** Keyboard focus is always visible (`:focus-visible`), photo controls have labels, and animations are skipped for visitors with "reduce motion" turned on.
-
-## Local development
-
-```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build    # static site written to /out
+```sh
+npm test
+npm start
 ```
 
-## Deployment
+`npm test` builds the static export and runs the checks in `tests/export.test.mjs`. Use `npm run build` to generate just the site in `out/`. The preview serves that folder. No API keys or environment files are needed.
 
-Hosted on Vercel, which redeploys on push to `main`. DNS for the custom domain points to Vercel.
+## Update the site
+
+| Change | File |
+| --- | --- |
+| Intro, contact, resume link, sharing metadata | [Home page](src/pages/index.js) |
+| Roles, highlights, project links and descriptions | [Work data](src/data/projects.js) |
+| Photo order, captions and alt text | [Photo data](src/data/photos.js) |
+| Type, color and motion preferences | [Global styles](src/styles/globals.css) |
+| Layout and portrait | [Home styles](src/pages/home.module.css) |
+| Work columns and phone switch | [Work](src/components/Work.js) and [styles](src/components/Work.module.css) |
+| About photo story | [PhotoStory](src/components/PhotoStory.js) and [styles](src/components/PhotoStory.module.css) |
+
+Keep highlights short and public. Add a project with a full description, a short mobile version, an image, and either a working link or a status. The first project spans both columns on phones. Compress images before committing them. The export serves the original files without an image server. Keep local resume files private and update the shared link in the page instead.
+
+## How it works
+
+Next.js Pages Router exports static HTML. Fonts ship with the site. Links to [Work](https://jordanbautistalazo.com/#work), [Projects](https://jordanbautistalazo.com/#projects), [About](https://jordanbautistalazo.com/#about), and [Contact](https://jordanbautistalazo.com/#contact) use browser fragments. The bottom navigation opens one section at a time. Browser Back and direct links work on desktop and mobile. Printing includes all sections. Above 760px, experience and projects sit side by side. At 760px and below, CSS selects a view from the URL. About uses native vertical scrolling. CSS scroll timelines gently rotate the prints and reveal captions where supported. Reduced motion keeps the full story static. The main content and section links work without JavaScript.
+
+The separate experiments under `src/pages/dev/` export to `/dev/`. The PostCSS override in `package.json` keeps the build on a patched release. Recheck it with `npm audit` when upgrading Next.js.
+
+## Before publishing
+
+- Run `npm test` and `npm audit`. The export tests cover internal destinations, local assets, image alt attributes, contact details, and sharing metadata.
+- Check a narrow phone and a laptop. Follow See projects, switch back to Experience, and use browser Back. Check keyboard focus, photo scrolling, reduced motion, and both system color schemes.
+- Open external project links and verify the public resume manually. Automated checks do not authenticate to outside services.
+
+[GitHub Actions](.github/workflows/deploy.yml) builds and tests the export on pushes to `main` or a manual run, then publishes `out/` to GitHub Pages. Keep `public/CNAME`, `public/robots.txt`, `public/sitemap.xml` and the canonical URL in sync if the domain changes.

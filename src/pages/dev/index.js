@@ -26,11 +26,7 @@ export default function Dev() {
         {/* ── Back nav ── */}
         <div className={styles.backRow}>
           <a href="/" className={styles.backLink}>
-            <img
-              src="https://cdn-icons-png.flaticon.com/512/130/130882.png"
-              alt=""
-              className={styles.backIcon}
-            />
+            <span aria-hidden="true">←</span>
             Back to home
           </a>
         </div>
@@ -46,7 +42,7 @@ export default function Dev() {
         {/* ── App grid ── */}
         <section className={styles.grid}>
           {apps.map((app) => (
-            <Link key={app.slug} href={`/dev/${app.slug}`} className={styles.card}>
+            <Link key={app.slug} href={`/dev/${app.slug}/`} className={styles.card}>
               <div className={styles.cardIcon} style={{ background: app.color }}>
                 <span>{app.icon}</span>
               </div>

@@ -1,92 +1,45 @@
-/* ================================
-   THEME TOKENS
-================================ */
-
 :root {
-  --bg: #fafaf8;
-  --bg-surface: #f3f2ee;
-  --bg-card: #ffffff;
-  --border: #e5e3dc;
-  --text: #0f0f0e;
-  --text-muted: #5a5852;
-  --text-faint: #8a877d;
-  --accent: #d97706;
-  --nav-bg: rgba(250, 250, 248, 0.82);
-  --radius: 12px;
-  --transition: 0.25s ease;
+  --paper: #faf9f5;
+  --ink: #20211f;
+  --secondary: #50524d;
+  --muted: #686963;
+  --line: #dadbd2;
+  --soft: #eeede6;
+  --accent: #c0441e;
+  --mark: #ea5424;
 }
 
-[data-theme='dark'] {
-  --bg: #0a0908;
-  --bg-surface: #131210;
-  --bg-card: #181715;
-  --border: #25231f;
-  --text: #f1efe9;
-  --text-muted: #b8b5ab;
-  --text-faint: #8a877d;
-  --accent: #f5a623;
-  --nav-bg: rgba(10, 9, 8, 0.82);
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151614;
+    --ink: #f7f5ec;
+    --secondary: #d0cfc5;
+    --muted: #aeafa4;
+    --line: #383a35;
+    --soft: #22241f;
+    --accent: #ff885e;
+    --mark: #ff7441;
+  }
 }
 
-/* ================================
-   RESET & BASE
-================================ */
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-size: 16px;
-  line-height: 1.6;
+  font: 1rem/1.55 'DM Sans Variable', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition: background var(--transition), color var(--transition);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+::selection { background: #ffd2b9; color: #21241f; }
 
-img, svg {
-  display: block;
-  max-width: 100%;
-}
-
-button {
-  font-family: inherit;
-}
-
-::selection {
-  background: var(--accent);
-  color: var(--bg);
-}
-
-/* Keyboard users need to see where they are. Mouse clicks stay clean
-   because :focus-visible only fires for keyboard focus. */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-/* Respect the OS "reduce motion" setting for CSS transitions.
-   Framer Motion animations are handled by MotionConfig in _app.js. */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
   }
 }

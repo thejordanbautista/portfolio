@@ -457,8 +457,8 @@ export default function Pokedexle() {
       </Head>
 
       <div className={styles.topBar}>
-        <a href="/dev" className={styles.backLink}>
-          <img src="https://cdn-icons-png.flaticon.com/512/130/130882.png" alt="" className={styles.backIcon} />
+        <a href="/dev/" className={styles.backLink}>
+          <span aria-hidden="true">←</span>
           Dev Projects
         </a>
         <span className={styles.pageTitle}>Pokédexle</span>

@@ -1,0 +1,130 @@
+.work {
+  position: relative;
+  padding-block: 28px 12px;
+}
+.target { position: absolute; top: 0; }
+.toggle, .short { display: none; }
+.heading h2 {
+  font: 500 .76rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+  gap: clamp(36px, 6vw, 80px);
+  margin-top: 12px;
+}
+.columns h3 {
+  font-size: clamp(2rem, 3.3vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.055em;
+  margin-bottom: 18px;
+}
+.columns h4 { font-size: 1.13rem; font-weight: 670; letter-spacing: -.03em; line-height: 1.3; }
+.columns ol, .columns ul { list-style: none; }
+.columns li { border-top: 1px solid var(--line); }
+.job { padding-block: 21px; }
+.company, .meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+}
+.company span, .prior, .meta { color: var(--muted); font-size: .84rem; }
+.company span { font-variant-numeric: tabular-nums; }
+.role { margin-top: 3px; font-size: .98rem; font-weight: 520; }
+.prior { margin-top: 2px; text-wrap: balance; }
+.highlight { font-size: .985rem; color: var(--secondary); margin-top: 12px; text-wrap: pretty; }
+.project {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 22px);
+  padding-block: 12px;
+}
+.project h4 span { color: var(--muted); font-weight: 400; font-size: .92em; }
+a.project:hover h4, a.project:hover h4 span { color: var(--accent); }
+.thumbnail, .logo {
+  position: relative;
+  flex: none;
+  width: 20%;
+  aspect-ratio: 1.21;
+  overflow: hidden;
+  background: var(--soft);
+  border-radius: 5px;
+}
+.thumbnail img { object-fit: cover; }
+.logo { background: #291e17; }
+.logo img { object-fit: contain; padding: 12%; }
+.summary p { font-size: .93rem; line-height: 1.45; color: var(--secondary); margin-top: 5px; text-wrap: pretty; }
+.meta { margin-top: 7px; font-size: .8rem; }
+@media screen and (min-width: 761px) and (max-width: 1000px) {
+  .columns { gap: 32px; }
+  .project { align-items: flex-start; }
+  .description { display: none; }
+  .short { display: block; }
+}
+@media screen and (max-width: 760px) {
+  .work { padding-block: 0 10px; }
+  .heading {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 16px;
+    background: var(--paper);
+  }
+  .heading h2 { font: 600 1.65rem/1.1 'DM Sans Variable', sans-serif; color: var(--ink); text-transform: none; letter-spacing: -.045em; }
+  .toggle { display: flex; gap: 2px; padding: 3px; background: var(--soft); border-radius: 25px; }
+  .toggle a { font-size: .85rem; padding: 10px clamp(10px, 3.2vw, 18px); font-weight: 580; border-radius: inherit; }
+  .target:not(:target) ~ .heading .toggle a:first-child,
+  .target:target ~ .heading .toggle a:last-child { color: var(--paper); background: var(--ink); }
+  .columns { display: block; margin-top: 0; }
+  .columns h3 { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .description, .tools,
+  .target:not(:target) ~ .columns .projects,
+  .target:target ~ .columns .experience { display: none; }
+  .job { padding-block: 18px; }
+  .company h4 { font-size: 1.055rem; }
+  .highlight { margin-top: 9px; font-size: .95rem; }
+  .projects ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
+  .projects li { border: 0; }
+  .project { padding: 0; display: block; }
+  .thumbnail, .logo { width: 100%; aspect-ratio: 1.65; }
+  .project h4 { font-size: 1rem; margin-top: 10px; text-wrap: balance; }
+  .summary .short { display: block; margin-top: 3px; font-size: .87rem; }
+  .meta { margin-top: 5px; font-size: .76rem; }
+  .projects li:first-child { grid-column: 1 / -1; }
+  .projects li:first-child .project { display: flex; }
+  .projects li:first-child h4 { margin-top: 0; }
+  .projects li:first-child .thumbnail { width: 31%; aspect-ratio: 1.35; }
+  .project { scroll-margin-top: 90px; }
+}
+@media screen and (max-width: 360px) {
+  .heading h2 { font-size: 1.35rem; }
+  .toggle a { font-size: .8rem; }
+  .summary h4 { font-size: .93rem; }
+}
+
+@media screen and (min-width: 761px) and (max-height: 800px) {
+  .work { padding-block: 16px 0; }
+  .heading { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .columns { margin-top: 0; }
+  .columns h3 { margin-bottom: 14px; font-size: 2.1rem; }
+  .job { padding-block: 16px; }
+  .project { padding-block: 8px; }
+  .meta { margin-top: 4px; }
+}
+
+@media print {
+  .work .heading { display: none; }
+  .work .columns { display: block; }
+  .work .columns .experience, .work .columns .projects { display: block; }
+  .columns li { break-inside: avoid; }
+}
