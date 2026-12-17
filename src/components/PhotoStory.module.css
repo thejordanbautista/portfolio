@@ -16,19 +16,34 @@
 .frame:nth-child(even) { --tilt: 2.5deg; }
 .frame:nth-child(even) .print { grid-column: 2; grid-row: 1; }
 .frame:nth-child(even) figcaption { grid-column: 1; grid-row: 1; }
+/* Size the paper independently of the original photograph. The square
+   and wide windows leave a deeper strip of paper under each image. */
 .print {
-  --rim: clamp(7px, .85vw, 12px);
-  padding: var(--rim) var(--rim) calc(var(--rim) * 4.5);
-  background: #fffdf6;
-  box-shadow: 0 12px 32px rgb(0 0 0 / .13), 0 2px 6px rgb(0 0 0 / .1);
+  --window: 1;
+  --inset: 4.7%;
+  display: flow-root;
+  width: min(90%, 390px, 52svh);
+  aspect-ratio: 234 / 270;
+  border-radius: 2px;
+  background: #fffdf8;
+  box-shadow: 0 12px 28px rgb(57 45 31 / .14), 0 2px 5px rgb(0 0 0 / .09),
+    inset 0 0 0 1px rgb(64 50 23 / .045);
   transform: rotate(var(--tilt));
-  max-width: 96%;
+}
+.wide {
+  --window: 266 / 194;
+  --inset: 4.14%;
+  width: min(96%, 68svh);
+  aspect-ratio: 290 / 244;
 }
 .print img {
-  width: auto;
+  display: block;
+  width: calc(100% - 2 * var(--inset));
   height: auto;
-  max-height: 56svh;
-  object-fit: contain;
+  aspect-ratio: var(--window);
+  margin: var(--inset) auto 0;
+  object-fit: cover;
+  border-radius: 1px;
 }
 .frame figcaption { width: min(100%, 390px); }
 .label {
@@ -78,8 +93,8 @@
   .frame:first-child { padding-top: max(32px, 5svh); }
   .frame:last-child { padding-bottom: max(32px, 6svh); }
   .frame { display: flex; flex-direction: column; justify-content: center; gap: clamp(22px, 3.6svh, 30px); min-height: 78svh; padding-block: 5svh; }
-  .print { max-width: 90%; flex: none; }
-  .print img { max-height: 43svh; }
+  .print { width: min(86%, 40svh, 320px); flex: none; }
+  .wide { width: min(94%, 56svh, 404px); }
   .frame figcaption { text-align: center; }
   .label { font-size: .7rem; justify-content: center; }
   .frame p { font-size: clamp(1.9rem, 8.5vw, 2.5rem); margin-top: 10px; }
@@ -87,8 +102,8 @@
 }
 @media print {
   .frame { break-inside: avoid; min-height: 0; padding-block: 16px; }
-  .print { transform: none; }
-  .print img { max-height: 240px; }
+  .print { width: min(90%, 234px); transform: none; }
+  .wide { width: min(96%, 290px); }
   .frame p { font-size: 1.6rem; }
   .scroll { display: none; }
 }

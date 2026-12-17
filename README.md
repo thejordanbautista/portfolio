@@ -34,6 +34,8 @@ npm start
 
 Keep highlights short and public. Add a project with a full description, a short mobile version, an image, and a working link or a status. Use a status alongside a link when its destination is an early build or waitlist. The first project spans both columns on phones. Keep the subject of each [project illustration](public/projects) centered for the desktop and mobile crops. The coplanla artwork simplifies LA County Enterprise GIS statistical areas and the I-405 corridor from [coplanla](https://github.com/thejordanbautista/civicLA/tree/main/site/data).
 
+About uses square photo windows by default. In the photo data, set `wide: true` for groups and use `focus` to adjust the CSS crop without modifying the source file.
+
 Compress images before committing them. The export serves the original files without an image server. Keep local resume files private and update the shared link in the page instead.
 
 ## How it works

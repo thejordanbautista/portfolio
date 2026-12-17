@@ -5,10 +5,10 @@ import styles from './PhotoStory.module.css';
 export default function PhotoStory() {
   return (
     <section id="about" aria-label="About me in photos" className={styles.story}>
-      {albumPhotos.map(({ src, alt, label, caption }, index) => (
+      {albumPhotos.map(({ src, alt, label, caption, wide, focus }, index) => (
         <figure key={src.src} className={styles.frame}>
-          <div className={styles.print}>
-            <Image src={src} alt={alt} loading="lazy" />
+          <div className={wide ? `${styles.print} ${styles.wide}` : styles.print}>
+            <Image src={src} alt={alt} loading="lazy" style={{ objectPosition: focus }} />
           </div>
           <figcaption>
             <span className={styles.label}>
