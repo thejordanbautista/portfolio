@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150">
+  <defs>
+    <pattern id="twill" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path stroke="#234061" d="M0 4 4 0"/>
+    </pattern>
+  </defs>
+  <rect width="200" height="150" fill="#355779"/>
+  <rect width="200" height="150" fill="url(#twill)"/>
+  <path d="m-5 27 210 52v10L-5 37Z" fill="#203958"/>
+  <path d="m-5 22 210 52M-5 43l210 52" stroke="#e5ae69" stroke-width="2" stroke-dasharray="6 3"/>
+  <g transform="rotate(-14 100 75)">
+    <path fill="#142e49" d="M42 49h94l28 24v20l-28 23H42Z"/>
+    <path fill="#fff0ce" d="M40 44h94l28 24v20l-28 23H40Z"/>
+    <path fill="#dc4826" d="M40 44h14v67H40Z"/>
+    <path fill="#172432" d="M64 55h3v31h-3zm5 0h5v31h-5zm8 0h2v31h-2zm6 0h6v31h-6zm8 0h3v31h-3zm7 0h2v31h-2zm4 0h5v31h-5zm8 0h3v31h-3zm7 0h6v31h-6z"/>
+    <path stroke="#dc4826" stroke-width="5" d="M64 96h31m15 0h13"/>
+    <circle cx="144" cy="78" r="8" fill="#172432" stroke="#ceac71" stroke-width="4"/>
+    <path d="M144 78C168 80 196 17 151-10M144 78Q195 73 169-10" fill="none" stroke="#ffe0a8" stroke-width="3"/>
+  </g>
+</svg>

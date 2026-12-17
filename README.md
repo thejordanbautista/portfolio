@@ -32,7 +32,9 @@ npm start
 | Work columns and phone switch | [Work](src/components/Work.js) and [styles](src/components/Work.module.css) |
 | About photo story | [PhotoStory](src/components/PhotoStory.js) and [styles](src/components/PhotoStory.module.css) |
 
-Keep highlights short and public. Add a project with a full description, a short mobile version, an image, and either a working link or a status. The first project spans both columns on phones. Compress images before committing them. The export serves the original files without an image server. Keep local resume files private and update the shared link in the page instead.
+Keep highlights short and public. Add a project with a full description, a short mobile version, an image, and a working link or a status. Use a status alongside a link when its destination is an early build or waitlist. The first project spans both columns on phones. Keep the subject of each [project illustration](public/projects) centered for the desktop and mobile crops. The coplanla artwork simplifies LA County Enterprise GIS statistical areas and the I-405 corridor from [coplanla](https://github.com/thejordanbautista/civicLA/tree/main/site/data).
+
+Compress images before committing them. The export serves the original files without an image server. Keep local resume files private and update the shared link in the page instead.
 
 ## How it works
 
@@ -42,7 +44,7 @@ The separate experiments under `src/pages/dev/` export to `/dev/`. The PostCSS o
 
 ## Before publishing
 
-- Run `npm test` and `npm audit`. The export tests cover internal destinations, local assets, image alt attributes, contact details, and sharing metadata.
+- Run `npm test` and `npm audit`. The [Accessibility Checker](tools/accessibility-checker) scans the export as part of the test run. The export tests cover internal destinations, local assets, image alt attributes, contact details, and sharing metadata.
 - Check a narrow phone and a laptop. Follow See projects, switch back to Experience, and use browser Back. Check keyboard focus, photo scrolling, reduced motion, and both system color schemes.
 - Open external project links and verify the public resume manually. Automated checks do not authenticate to outside services.
 

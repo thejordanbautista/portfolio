@@ -72,3 +72,17 @@ for (const route of ['index.html', 'dev/index.html', 'dev/pokedexle/index.html',
     }
   });
 }
+
+test('project cards have distinct artwork and a destination or development status', () => {
+  const list = home.match(/<h3[^>]*>Projects<\/h3><ul>(.*?)<\/ul>/s)?.[1];
+  assert.ok(list);
+  const artwork = new Set();
+  for (const [card] of list.matchAll(/<li>.*?<\/li>/gs)) {
+    const src = card.match(/<img [^>]*src="([^"]+)"/)?.[1];
+    assert.ok(src, 'Each project needs an image');
+    assert.ok(!artwork.has(src), 'Repeated project image ' + src);
+    artwork.add(src);
+    assert.match(card, /href="https:\/\/|In development|Prototype/);
+  }
+  assert.ok(artwork.size > 1);
+});

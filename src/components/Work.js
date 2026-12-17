@@ -9,8 +9,9 @@ function Project({ project }) {
   return (
     <li>
       <Tag href={href} className={styles.project}>
-        <div className={logo ? styles.logo : styles.thumbnail}>
+        <div className={styles.thumbnail}>
           <Image src={image} alt="" fill loading="eager" />
+          {logo && <Image className={styles.logo} src={logo} alt="" loading="eager" />}
         </div>
         <div className={styles.summary}>
           <h4>{title}{href && <span aria-hidden="true">&nbsp;↗</span>}</h4>

@@ -1,7 +1,4 @@
-import market from '../images/jordan-fleamarket.jpg';
-import dropTheMap from '../images/drop-the-map.png';
 import mixdro from '../images/mixdro-logo.png';
-import terminal from '../images/accessibility-checker.png';
 
 export const experience = [
   {
@@ -35,43 +32,45 @@ export const experience = [
 export const projects = [
   {
     title: 'coplanla',
-    description: 'Maps LA County projects from public notices, with meeting dates and comment deadlines.',
-    short: 'LA County projects and public meetings, mapped daily.',
+    description: 'Turns LA County project notices into a map of public meetings and comment deadlines.',
+    short: 'Find LA County projects, meetings and comment deadlines.',
     tools: 'Python, Mapbox, GitHub Actions',
     href: 'https://thejordanbautista.github.io/civicLA/',
-    image: '/coplanla.svg',
+    image: '/projects/coplanla.svg',
   },
   {
     title: 'Drop The Map',
-    description: 'Turns prompts into interactive maps. Each AI edit is validated and reversible.',
-    short: 'Build maps with AI edits you can undo.',
-    tools: 'Next.js, Mapbox',
+    description: 'Plot LA Metro stations, filter by line and edit the map in plain English.',
+    short: 'Build and edit maps in plain English.',
+    tools: 'Next.js, MapLibre, PostgreSQL',
     status: 'In development',
-    image: dropTheMap,
+    image: '/projects/drop-the-map.svg',
   },
   {
     title: 'MixDro',
-    description: 'An iOS app for sharing musical influences with Spotify playback and live comments.',
-    short: 'Share songs on iOS with Spotify playback.',
-    tools: 'SwiftUI, FastAPI, Spotify',
+    description: 'An iOS app where artists share the songs behind their sound and fans listen along.',
+    short: 'Hear the music that inspires artists.',
+    tools: 'SwiftUI, Spotify',
+    status: 'Waitlist',
     href: 'https://mixdro.com/',
-    image: mixdro,
-    logo: true,
+    image: '/projects/mixdro.svg',
+    logo: mixdro,
   },
   {
     title: 'More Than Jordans',
-    description: 'Mobile checkout and inventory tracking for my vintage booth at LA flea markets.',
-    short: 'Checkout and inventory for my vintage booth.',
-    tools: 'React Native, Express, MongoDB',
-    href: 'https://github.com/thejordanbautista/inventory-management',
-    image: market,
+    description: 'A mobile inventory and sales prototype for my vintage booth at LA flea markets.',
+    short: 'Track stock and sales at my vintage booth.',
+    tools: 'React Native, Express',
+    status: 'Prototype',
+    image: '/projects/market.svg',
   },
   {
     title: 'Accessibility Checker',
-    description: 'Checks web accessibility from the command line during development.',
-    short: 'Test accessibility from the terminal.',
-    tools: 'CLI',
+    description: 'Caught an unlabeled field on this site. Now runs six checks before every deploy.',
+    short: 'Checks this site for missing labels and more.',
+    tools: 'Node.js, parse5',
     status: 'In development',
-    image: terminal,
+    href: 'https://github.com/thejordanbautista/portfolio/tree/main/tools/accessibility-checker',
+    image: '/projects/checker.svg',
   },
 ];

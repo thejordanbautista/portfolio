@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150">
+  <defs>
+    <linearGradient id="sleeve" x2="1" y2="1">
+      <stop stop-color="#b6a3ff"/><stop offset="1" stop-color="#7352cc"/>
+    </linearGradient>
+    <linearGradient id="vinyl" x2="1" y2=".25">
+      <stop stop-color="#10101c"/><stop offset=".35" stop-color="#39364b"/>
+      <stop offset=".52" stop-color="#10101c"/><stop offset="1" stop-color="#17152b"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="150" fill="url(#sleeve)"/>
+  <g transform="translate(100 75)">
+    <circle r="94" fill="#392477" cy="6"/>
+    <circle r="94" fill="url(#vinyl)"/>
+    <g stroke="#ada4dc" stroke-opacity=".24" fill="none">
+      <circle r="90"/><circle r="87"/><circle r="84"/><circle r="81"/>
+      <circle r="76"/><circle r="73"/><circle r="70"/><circle r="67"/>
+      <circle r="62"/><circle r="59"/><circle r="56"/>
+    </g>
+    <circle r="52" fill="#6a4bd5"/>
+    <circle r="48" fill="none" stroke="#aa94ff"/>
+    <circle r="4" cy="27" fill="#161324"/>
+    <path stroke="#cfc3ff" stroke-width="2" d="M-9-26H9"/>
+  </g>
+</svg>

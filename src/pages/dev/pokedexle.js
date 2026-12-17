@@ -531,6 +531,7 @@ export default function Pokedexle() {
                     ref={inputRef}
                     className={styles.input}
                     type="text"
+                    aria-label="Pokémon name"
                     placeholder="Enter a Pokémon name…"
                     value={inputValue}
                     onChange={handleInputChange}

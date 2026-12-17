@@ -6,7 +6,8 @@
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "serve out --listen tcp://127.0.0.1:3000 --no-clipboard",
-    "test": "npm run build && node --test tests/*.test.mjs"
+    "test": "npm run build && node --test tests/*.test.mjs && npm run check:a11y -- out",
+    "check:a11y": "node tools/accessibility-checker/cli.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",
@@ -19,6 +20,7 @@
     "postcss": "8.5.35"
   },
   "devDependencies": {
+    "parse5": "7.3.0",
     "serve": "14.2.8"
   },
   "engines": {
