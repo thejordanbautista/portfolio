@@ -67,7 +67,7 @@ export const projects = [
   },
   {
     title: 'Accessibility Checker',
-    description: 'Caught an unlabeled field on this site. Now runs six checks before every deploy.',
+    description: 'Caught an unlabeled field on this site. Now runs 12 checks before every deploy.',
     short: 'Checks this site for missing labels and more.',
     tools: 'Node.js, parse5',
     status: 'In development',

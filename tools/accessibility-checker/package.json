@@ -1,0 +1,12 @@
+{
+  "name": "@thejordanbautista/accessibility-checker",
+  "version": "0.2.0",
+  "description": "Check static HTML and report source-level findings in text, JSON or SARIF.",
+  "type": "module",
+  "private": true,
+  "exports": "./check.mjs",
+  "bin": { "check-html-a11y": "./cli.mjs" },
+  "files": ["cli.mjs", "check.mjs", "reports.mjs", "README.md"],
+  "engines": { "node": ">=20.9" },
+  "dependencies": { "parse5": "7.3.0" }
+}

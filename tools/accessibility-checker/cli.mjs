@@ -1,36 +1,46 @@
 #!/usr/bin/env node
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { check } from './check.mjs';
+import { check, rules } from './check.mjs';
+import { sarif } from './reports.mjs';
 
-const usage = 'Usage: npm run check:a11y -- [--json] <html-file-or-directory> ...';
+const usage = 'Usage: check-html-a11y [--json | --sarif] <file | directory | -> ...';
 const args = process.argv.slice(2);
-const json = args.includes('--json');
-const paths = args.filter(arg => arg !== '--json');
+const formats = args.filter(arg => ['--json', '--sarif'].includes(arg));
+const paths = args.filter(arg => !formats.includes(arg));
 
 function* files(path) {
-  const entries = readdirSync(path, { withFileTypes: true });
-  for (const entry of entries) {
+  for (const entry of readdirSync(path, { withFileTypes: true })) {
     const file = join(path, entry.name);
-    if (entry.isDirectory()) yield* files(file);
+    if (entry.isDirectory() && !['node_modules','.git'].includes(entry.name)) yield* files(file);
     if (entry.isFile() && /\.html?$/i.test(file)) yield file;
   }
 }
 
 function run() {
-  if (paths.includes('--help')) return console.log(usage);
-  if (!paths.length || paths.some(path => path.startsWith('-'))) throw new Error(usage);
+  if (paths.includes('--help')) return console.log(usage + '\nUse - for stdin. Use --rules to list checks.');
+  if (paths.length === 1 && paths[0] === '--rules') {
+    for (const [id, message] of Object.entries(rules)) console.log(id + '  ' + message);
+    return;
+  }
+  if (formats.length > 1 || !paths.length || paths.some(path => path !== '-' && path.startsWith('-'))) {
+    throw new Error(usage);
+  }
   const inputs = new Map();
   for (const path of paths) {
-    const matches = statSync(path).isDirectory() ? [...files(path)] : [path];
+    if (path === '-') { inputs.set(0, '<stdin>'); continue; }
+    const stat = statSync(path);
+    if (!stat.isDirectory() && !stat.isFile()) throw new Error('Expected a file or directory: ' + path);
+    const matches = stat.isDirectory() ? [...files(path)].sort() : [path];
     if (!matches.length) throw new Error('No HTML files in ' + path);
     for (const file of matches) inputs.set(resolve(file), file);
   }
   const issues = [];
-  for (const file of inputs.values()) {
-    for (const issue of check(readFileSync(file, 'utf8'))) issues.push({ file, ...issue });
+  for (const [source, file] of inputs) {
+    for (const issue of check(readFileSync(source, 'utf8'))) issues.push({ file, ...issue });
   }
-  if (json) console.log(JSON.stringify({ files: inputs.size, issues }));
+  if (formats[0] === '--json') console.log(JSON.stringify({ files: inputs.size, issues }));
+  else if (formats[0] === '--sarif') console.log(JSON.stringify(sarif(issues)));
   else {
     for (const i of issues) console.log(`${i.file}:${i.line}:${i.column} [${i.rule}] ${i.message}`);
     console.log(`Checked ${inputs.size} HTML file(s), found ${issues.length} issue(s).`);

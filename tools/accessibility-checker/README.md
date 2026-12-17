@@ -1,27 +1,38 @@
 # Accessibility Checker
 
-A small command-line tool in development. It checks static HTML before deployment. This portfolio runs it against the entire export on every push to main.
+Run twelve static HTML checks from the command line or a Node application. This portfolio runs the scanner before deployment. The first version caught a guessing-game field with only a placeholder.
 
-## Try it
+## Use from the portfolio
 
-From the portfolio root with Node 22, run `npm ci` and `npm run build`. Then point the checker at an HTML file or a directory.
+With Node 22 or 24, run `npm ci` and `npm run build` at the repository root.
 
 ```sh
 npm run check:a11y -- out
 npm run --silent check:a11y -- --json out/index.html
+npm run --silent check:a11y -- --sarif out > findings.sarif
 node --test tests/checker.test.mjs
 ```
 
-It caught a placeholder-only input in this site's guessing game. One line of output identified the exported page, line, column and fix.
+## Use in another project
 
-```text
-out/dev/pokedexle/index.html:2:2222 [field-label] Associate a label with this input.
+Pack the folder locally with `npm pack ./tools/accessibility-checker`. Install the resulting archive as a development dependency in another project.
+
+```sh
+npm install -D ./thejordanbautista-accessibility-checker-0.2.0.tgz
+npx check-html-a11y --rules
+npx check-html-a11y dist
+printf '<html lang="en"><title>Demo</title><img>' | npx check-html-a11y --json -
 ```
 
-The exit status is 0 for a clean scan, 1 for findings and 2 for an input error. Directory scans recursively include .html and .htm files and skip symbolic links. JSON output has a file count and an issues array.
+The scanner accepts a file, directory, multiple inputs or standard input. Directory scans skip symlinks, node_modules and .git. The exit status is 0 for a clean scan, 1 for findings and 2 for invalid input. Text output includes line and column. JSON has a file count and issues array. SARIF 2.1.0 reports include rule descriptions and source locations.
+
+```js
+import { check, rules } from '@thejordanbautista/accessibility-checker';
+const findings = check(html);
+```
 
 ## Scope
 
-[parse5](https://github.com/inikulin/parse5) supplies the HTML tree and source locations. Six checks look for missing page titles, missing document languages, repeated IDs, missing image alt attributes, unnamed links or buttons, and unlabeled form fields. Empty image alt attributes are allowed for decorative art.
+The scanner checks document language, page title, ID uniqueness, image alt attributes, control names, form labels, label targets, ARIA naming and description references, heading names, frame names, positive tab order and multiple main landmarks.
 
-Name checks use common HTML and ARIA patterns. They can miss problems and flag valid pages, including names supplied by SVG or hidden reference text. Review findings in context. This tool cannot evaluate rendered CSS, keyboard interaction, JavaScript state, the quality of alternative text or WCAG conformance. The next milestone is a set of real-world naming fixtures and comparison against browser accessibility trees.
+Use the results as review prompts. The [parse5](https://github.com/inikulin/parse5) tree is static. Script-created targets, computed visibility, custom elements and complex naming rules can produce false positives or omissions. Check focus, keyboard interaction, contrast, meaningful labels and rendered behavior separately. A clean scan does not establish conformance.
