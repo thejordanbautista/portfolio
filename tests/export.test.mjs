@@ -59,7 +59,7 @@ test('About exports a caption and alternative text for each photo', () => {
   }
 });
 
-for (const route of ['index.html', 'drop-the-map/index.html', 'dev/index.html', 'dev/pokedexle/index.html', '404.html']) {
+for (const route of ['index.html', 'dev/index.html', 'dev/pokedexle/index.html', '404.html']) {
   test(route + ' has resolvable local links, scripts, images and styles', () => {
     const html = read(route);
     for (const [, path] of html.matchAll(/\s(?:href|src)="(\/[^"]*)"/g)) {
@@ -82,7 +82,13 @@ test('project cards have distinct artwork and a destination or development statu
     assert.ok(src, 'Each project needs an image');
     assert.ok(!artwork.has(src), 'Repeated project image ' + src);
     artwork.add(src);
-    assert.match(card, /href="(?:https:\/\/|\/drop-the-map\/)|In development|Prototype/);
+    assert.match(card, /href="https:\/\/|In development|Prototype/);
   }
   assert.ok(artwork.size > 1);
+});
+
+test('Drop The Map opens its own site', () => {
+  assert.match(home, /<a href="https:\/\/dropthemap\.com\/".*?<h4>Drop The Map</s);
+  assert.ok(!home.includes('href="/drop-the-map/'));
+  assert.ok(!existsSync(new URL('../out/drop-the-map/index.html', import.meta.url)));
 });

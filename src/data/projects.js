@@ -32,11 +32,11 @@ export const experience = [
 export const projects = [
   {
     title: 'Drop The Map',
-    description: 'Explore LA Metro in plain English. Drop a pin, find nearby stops and share the map.',
-    short: 'Drop a pin to find nearby LA Metro stops.',
-    tools: 'React, Leaflet, GTFS',
-    status: 'Try the demo →',
-    href: '/drop-the-map/',
+    description: 'Describe a map in plain English, refine its layers and share an interactive view.',
+    short: 'Build and edit maps in plain English.',
+    tools: 'Next.js, MapLibre, PostgreSQL',
+    status: 'Early access',
+    href: 'https://dropthemap.com/',
     image: '/projects/drop-the-map.svg',
   },
   {

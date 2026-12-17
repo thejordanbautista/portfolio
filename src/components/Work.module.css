@@ -65,7 +65,6 @@ a.project:hover h4, a.project:hover h4 span { color: var(--accent); }
   height: auto;
 }
 .summary p { font-size: .93rem; line-height: 1.45; color: var(--secondary); margin-top: 5px; text-wrap: pretty; }
-.project[href="/drop-the-map/"] .meta span:last-child { color: var(--accent); font-weight: 650; }
 .meta { margin-top: 7px; font-size: .8rem; }
 @media screen and (min-width: 761px) and (max-width: 1000px) {
   .columns { gap: 32px; }
