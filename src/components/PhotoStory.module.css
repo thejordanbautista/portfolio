@@ -18,7 +18,7 @@
 .frame:nth-child(even) figcaption { grid-column: 1; grid-row: 1; }
 .print {
   --rim: clamp(7px, .85vw, 12px);
-  padding: var(--rim) var(--rim) calc(var(--rim) * 2.65);
+  padding: var(--rim) var(--rim) calc(var(--rim) * 4.5);
   background: #fffdf6;
   box-shadow: 0 12px 32px rgb(0 0 0 / .13), 0 2px 6px rgb(0 0 0 / .1);
   transform: rotate(var(--tilt));
@@ -74,9 +74,11 @@
   100% { opacity: .25; transform: translateY(-16px); }
 }
 @media screen and (max-width: 760px) {
-  .story { max-width: 440px; }
-  .frame { display: flex; flex-direction: column; justify-content: center; gap: 30px; min-height: 78svh; padding-block: 5svh; }
-  .print { max-width: 90%; }
+  .story { max-width: 440px; padding-block: 0 12px; }
+  .frame:first-child { padding-top: max(32px, 5svh); }
+  .frame:last-child { padding-bottom: max(32px, 6svh); }
+  .frame { display: flex; flex-direction: column; justify-content: center; gap: clamp(22px, 3.6svh, 30px); min-height: 78svh; padding-block: 5svh; }
+  .print { max-width: 90%; flex: none; }
   .print img { max-height: 43svh; }
   .frame figcaption { text-align: center; }
   .label { font-size: .7rem; justify-content: center; }

@@ -14,7 +14,7 @@ function Project({ project }) {
           {logo && <Image className={styles.logo} src={logo} alt="" loading="eager" />}
         </div>
         <div className={styles.summary}>
-          <h4>{title}{href && <span aria-hidden="true">&nbsp;↗</span>}</h4>
+          <h4>{title}{href?.startsWith('https://') && <span aria-hidden="true">&nbsp;↗</span>}</h4>
           <p className={styles.description}>{description}</p>
           <p className={styles.short}>{short}</p>
           <div className={styles.meta}>

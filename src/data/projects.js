@@ -31,20 +31,21 @@ export const experience = [
 
 export const projects = [
   {
+    title: 'Drop The Map',
+    description: 'Explore LA Metro in plain English. Drop a pin, find nearby stops and share the map.',
+    short: 'Drop a pin to find nearby LA Metro stops.',
+    tools: 'React, Leaflet, GTFS',
+    status: 'Try the demo →',
+    href: '/drop-the-map/',
+    image: '/projects/drop-the-map.svg',
+  },
+  {
     title: 'coplanla',
     description: 'Turns LA County project notices into a map of public meetings and comment deadlines.',
     short: 'Find LA County projects, meetings and comment deadlines.',
     tools: 'Python, Mapbox, GitHub Actions',
     href: 'https://thejordanbautista.github.io/civicLA/',
     image: '/projects/coplanla.svg',
-  },
-  {
-    title: 'Drop The Map',
-    description: 'Plot LA Metro stations, filter by line and edit the map in plain English.',
-    short: 'Build and edit maps in plain English.',
-    tools: 'Next.js, MapLibre, PostgreSQL',
-    status: 'In development',
-    image: '/projects/drop-the-map.svg',
   },
   {
     title: 'MixDro',

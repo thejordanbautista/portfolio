@@ -65,6 +65,7 @@ a.project:hover h4, a.project:hover h4 span { color: var(--accent); }
   height: auto;
 }
 .summary p { font-size: .93rem; line-height: 1.45; color: var(--secondary); margin-top: 5px; text-wrap: pretty; }
+.project[href="/drop-the-map/"] .meta span:last-child { color: var(--accent); font-weight: 650; }
 .meta { margin-top: 7px; font-size: .8rem; }
 @media screen and (min-width: 761px) and (max-width: 1000px) {
   .columns { gap: 32px; }
@@ -73,7 +74,7 @@ a.project:hover h4, a.project:hover h4 span { color: var(--accent); }
   .short { display: block; }
 }
 @media screen and (max-width: 760px) {
-  .work { padding-block: 0 10px; }
+  .work { padding-block: 0 22px; }
   .heading {
     position: sticky;
     top: 0;
@@ -82,12 +83,12 @@ a.project:hover h4, a.project:hover h4 span { color: var(--accent); }
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding-block: 16px;
+    padding-block: 14px;
     background: var(--paper);
   }
   .heading h2 { font: 600 1.65rem/1.1 'DM Sans Variable', sans-serif; color: var(--ink); text-transform: none; letter-spacing: -.045em; }
   .toggle { display: flex; gap: 2px; padding: 3px; background: var(--soft); border-radius: 25px; }
-  .toggle a { font-size: .85rem; padding: 10px clamp(10px, 3.2vw, 18px); font-weight: 580; border-radius: inherit; }
+  .toggle a { display: grid; align-items: center; min-height: 44px; font-size: .85rem; padding: 10px clamp(10px, 3.2vw, 18px); font-weight: 580; border-radius: inherit; }
   .target:not(:target) ~ .heading .toggle a:first-child,
   .target:target ~ .heading .toggle a:last-child { color: var(--paper); background: var(--ink); }
   .columns { display: block; margin-top: 0; }
