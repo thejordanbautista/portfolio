@@ -1,6 +1,6 @@
 {
   "name": "@thejordanbautista/accessibility-checker",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Check static HTML and report source-level findings in text, JSON or SARIF.",
   "type": "module",
   "private": true,

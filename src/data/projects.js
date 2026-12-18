@@ -67,11 +67,11 @@ export const projects = [
   },
   {
     title: 'Accessibility Checker',
-    description: 'Caught an unlabeled field on this site. Now runs 12 checks before every deploy.',
-    short: 'Checks this site for missing labels and more.',
+    description: 'Check HTML locally in your browser. The same 23 checks run before every portfolio deploy.',
+    short: 'Check HTML and jump to each issue.',
     tools: 'Node.js, parse5',
-    status: 'In development',
-    href: 'https://github.com/thejordanbautista/portfolio/tree/main/tools/accessibility-checker',
+    status: 'Live',
+    href: '/accessibility-checker/',
     image: '/projects/checker.svg',
   },
 ];

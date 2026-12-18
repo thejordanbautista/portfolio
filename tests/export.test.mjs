@@ -59,7 +59,7 @@ test('About exports a caption and alternative text for each photo', () => {
   }
 });
 
-for (const route of ['index.html', 'dev/index.html', 'dev/pokedexle/index.html', '404.html']) {
+for (const route of ['index.html', 'accessibility-checker/index.html', 'dev/index.html', 'dev/pokedexle/index.html', '404.html']) {
   test(route + ' has resolvable local links, scripts, images and styles', () => {
     const html = read(route);
     for (const [, path] of html.matchAll(/\s(?:href|src)="(\/[^"]*)"/g)) {
@@ -82,7 +82,7 @@ test('project cards have distinct artwork and a destination or development statu
     assert.ok(src, 'Each project needs an image');
     assert.ok(!artwork.has(src), 'Repeated project image ' + src);
     artwork.add(src);
-    assert.match(card, /href="https:\/\/|In development|Prototype/);
+    assert.match(card, /href="https:\/\/|href="\/accessibility-checker\/"|In development|Prototype/);
   }
   assert.ok(artwork.size > 1);
 });
@@ -95,4 +95,13 @@ test('Drop The Map opens its own site', () => {
   assert.ok(card.includes('Try demo'));
   assert.ok(!home.includes('href="/drop-the-map/'));
   assert.ok(!existsSync(new URL('../out/drop-the-map/index.html', import.meta.url)));
+});
+
+test('the checker is linked and ships a usable example and local worker',()=>{
+  assert.match(home,/href="\/accessibility-checker\/"/);
+  const html=read('accessibility-checker/index.html');
+  assert.ok(html.includes('id="source"'));
+  assert.ok(html.includes('img-alt'));
+  assert.ok(html.includes('control-name'));
+  assert.ok(html.includes('field-label'));
 });

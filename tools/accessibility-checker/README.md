@@ -1,38 +1,41 @@
 # Accessibility Checker
 
-Run twelve static HTML checks from the command line or a Node application. This portfolio runs the scanner before deployment. The first version caught a guessing-game field with only a placeholder.
+[Check HTML in your browser](https://jordanbautistalazo.com/accessibility-checker/) or run the same 23 rules from Node. The portfolio scans its static export before deployment. The first version caught a search field that used only a placeholder.
 
-## Use from the portfolio
+## Browser
 
-With Node 22 or 24, run `npm ci` and `npm run build` at the repository root.
+Paste a snippet or open a local HTML file up to 512 KB. The editor sends the source to a local worker that parses it as text. It never renders the supplied markup. Choose **Full page** to include document language and title. Run with **Check HTML**, Control+Enter or Command+Enter. Select a finding to move to its source, edit it, then scan again. Download JSON for the current scan. Reports include source locations, filenames and referenced IDs.
 
-```sh
-npm run check:a11y -- out
-npm run --silent check:a11y -- --json out/index.html
-npm run --silent check:a11y -- --sarif out > findings.sarif
-node --test tests/checker.test.mjs
-```
+## Command line
 
-## Use in another project
-
-Pack the folder locally with `npm pack ./tools/accessibility-checker`. Install the resulting archive as a development dependency in another project.
+From the portfolio root with Node 22 or 24, run `npm ci` and `npm test`. For another project, pack this folder and install the tarball.
 
 ```sh
-npm install -D ./thejordanbautista-accessibility-checker-0.2.0.tgz
+npm pack ./tools/accessibility-checker
+npm install -D ./thejordanbautista-accessibility-checker-0.3.0.tgz
 npx check-html-a11y --rules
 npx check-html-a11y dist
-printf '<html lang="en"><title>Demo</title><img>' | npx check-html-a11y --json -
+npx check-html-a11y --json index.html about.html
+npx check-html-a11y --sarif out > findings.sarif
+printf '<button></button>' | npx check-html-a11y --fragment -
 ```
 
-The scanner accepts a file, directory, multiple inputs or standard input. Directory scans skip symlinks, node_modules and .git. The exit status is 0 for a clean scan, 1 for findings and 2 for invalid input. Text output includes line and column. JSON has a file count and issues array. SARIF 2.1.0 reports include rule descriptions and source locations.
+Use `--ignore rule-id,another-rule` for specific checks. Unknown names fail the command. Directory scans skip symlinks, node_modules and .git. The process exits with 0 for a clean scan, 1 for findings or 2 for invalid input. Text, JSON and SARIF 2.1.0 include line and column. The JSON format is `{files, issues}`.
 
 ```js
-import { check, rules } from '@thejordanbautista/accessibility-checker';
-const findings = check(html);
+import {check, rules} from '@thejordanbautista/accessibility-checker';
+const issues = check('<button></button>', {fragment: true});
+const report = check(documentHtml, {ignore: ['positive-tabindex']});
 ```
 
-## Scope
+## Coverage
 
-The scanner checks document language, page title, ID uniqueness, image alt attributes, control names, form labels, label targets, ARIA naming and description references, heading names, frame names, positive tab order and multiple main landmarks.
+- Document language and title, duplicate IDs, main landmarks and viewport zoom.
+- Image alternatives, image-map links, graphic names, frame and dialog names.
+- Control names, labels, targets, visible label mismatches, heading names and levels.
+- Positive tab indices, keyboard focus under aria-hidden, nested controls and moving text.
+- ARIA references, boolean attributes and checked states.
 
-Use the results as review prompts. The [parse5](https://github.com/inikulin/parse5) tree is static. Script-created targets, computed visibility, custom elements and complex naming rules can produce false positives or omissions. Check focus, keyboard interaction, contrast, meaningful labels and rendered behavior separately. A clean scan does not establish conformance.
+These are review prompts. The parse5 tree cannot determine keyboard behavior, computed styles, live DOM changes, accurate names for every custom widget, or whether a description is meaningful. Snippet mode treats references outside the snippet as missing. Check rendered behavior, color contrast, keyboard order, screen readers and copy manually. A clean scan does not establish conformance.
+
+See [W3C guidance on evaluation](https://www.w3.org/WAI/test-evaluate/), [focus inside aria-hidden content](https://www.w3.org/WAI/standards-guidelines/act/rules/6cfa84/) and [WAI-ARIA roles and states](https://www.w3.org/TR/wai-aria-1.2/).
