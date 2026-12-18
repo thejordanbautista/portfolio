@@ -163,8 +163,11 @@ export default function Checker() {
         <div className={styles.shell}>
           <nav aria-label="Project links">
             <a href="/#projects">← Projects</a>
+            <a href="https://github.com/thejordanbautista/portfolio/tree/main/tools/accessibility-checker#vs-code">
+              VS Code ↗
+            </a>
             <a href="https://github.com/thejordanbautista/portfolio/tree/main/tools/accessibility-checker">
-              Source & CLI ↗
+              GitHub ↗
             </a>
           </nav>
           <h1>

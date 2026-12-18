@@ -38,6 +38,16 @@ jobs:
       - name: Build and check the static export
         run: npm test
 
+      - name: Package VS Code extension
+        working-directory: tools/accessibility-checker/vscode
+        run: |
+          npm ci
+          npm run package
+          mkdir -p ../../../out/downloads
+          cp dist/accessibility-checker.vsix ../../../out/downloads/
+          cd ../../../out/downloads
+          sha256sum accessibility-checker.vsix > accessibility-checker.vsix.sha256
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

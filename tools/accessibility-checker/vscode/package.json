@@ -1,0 +1,88 @@
+{
+  "name": "accessibility-checker",
+  "displayName": "Accessibility Checker for HTML",
+  "description": "Catch missing labels, unnamed controls and broken ARIA references as you edit HTML. Runs locally on pages and fragments.",
+  "version": "0.1.0",
+  "publisher": "thejordanbautista",
+  "author": "Jordan Bautista-Lazo",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "html",
+    "aria"
+  ],
+  "homepage": "https://jordanbautistalazo.com/accessibility-checker/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thejordanbautista/portfolio.git",
+    "directory": "tools/accessibility-checker/vscode"
+  },
+  "icon": "icon.png",
+  "main": "./dist/extension.cjs",
+  "activationEvents": [
+    "onLanguage:html"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "htmlAccessibility.check",
+        "category": "Accessibility Checker",
+        "title": "Check Current HTML File",
+        "enablement": "editorLangId == html"
+      }
+    ],
+    "configuration": {
+      "title": "Accessibility Checker",
+      "properties": {
+        "htmlAccessibility.mode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "page",
+            "fragment"
+          ],
+          "default": "auto",
+          "description": "Auto checks page language and title when the source has a document wrapper or doctype.",
+          "scope": "resource"
+        },
+        "htmlAccessibility.ignore": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": [],
+          "description": "Rule IDs to skip, for example positive-tabindex.",
+          "scope": "resource"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "package": "npm run build && vsce package --no-dependencies --skip-license --out dist/accessibility-checker.vsix"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2"
+  },
+  "overrides": {
+    "minimatch": "11.0.18"
+  }
+}

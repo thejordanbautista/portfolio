@@ -2,6 +2,12 @@
 
 [Personal site](https://jordanbautistalazo.com/) for my work in software, mapping, and public engagement, plus a photo album and ways to stay in touch.
 
+## Accessibility Checker
+
+[Try it in your browser](https://jordanbautistalazo.com/accessibility-checker/) · [Install in VS Code](tools/accessibility-checker#vs-code) · [Source and CLI](tools/accessibility-checker)
+
+This site runs the same 23 HTML checks before every deploy. An early scan found an unlabeled search field in my guessing game. The checker now brings those warnings into the editor as you type.
+
 ## Run locally
 
 Use Node 22 or 24 and npm. The lockfile pins the versions used in CI.
@@ -18,12 +24,13 @@ npm test
 npm start
 ```
 
-`npm test` builds the static export and runs the checks in `tests/export.test.mjs`. Use `npm run build` to generate just the site in `out/`. The preview serves that folder. No API keys or environment files are needed.
+`npm test` builds the static export and runs the checker, editor and site tests in `tests/`. Use `npm run build` to generate just the site in `out/`. The preview serves that folder. No API keys or environment files are needed.
 
 ## Update the site
 
 | Change | File |
 | --- | --- |
+| Checker page and editor integration | [Browser](src/pages/accessibility-checker.js), [rules](tools/accessibility-checker/check.mjs) and [VS Code](tools/accessibility-checker/vscode) |
 | Intro, contact, resume link, sharing metadata | [Home page](src/pages/index.js) |
 | Roles, highlights, project links and descriptions | [Work data](src/data/projects.js) |
 | Photo order, captions and alt text | [Photo data](src/data/photos.js) |

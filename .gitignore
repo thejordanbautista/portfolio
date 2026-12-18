@@ -47,3 +47,9 @@ next-env.d.ts
 
 # local resume copies (never commit: contain phone number)
 /Jordan_Bautista-Lazo_*
+
+# Checker build and editor tests
+/tools/accessibility-checker/vscode/node_modules/
+/tools/accessibility-checker/vscode/dist/
+*.tgz
+*.vsix

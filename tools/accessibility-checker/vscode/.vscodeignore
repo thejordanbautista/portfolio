@@ -1,0 +1,6 @@
+**/*
+!README.md
+!package.json
+!icon.png
+!dist/extension.cjs
+!dist/THIRD-PARTY.txt
