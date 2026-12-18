@@ -88,7 +88,11 @@ test('project cards have distinct artwork and a destination or development statu
 });
 
 test('Drop The Map opens its own site', () => {
-  assert.match(home, /<a href="https:\/\/dropthemap\.com\/".*?<h4>Drop The Map</s);
+  const card = home.match(/<h4><a [^>]+>Drop The Map<\/a>.*?<\/li>/s)?.[0];
+  assert.ok(card);
+  assert.ok(card.includes('href="https://dropthemap.com/"'));
+  assert.ok(card.includes('href="https://drop-the-map-demo.electbuckle8.chatgpt.site/"'));
+  assert.ok(card.includes('Try demo'));
   assert.ok(!home.includes('href="/drop-the-map/'));
   assert.ok(!existsSync(new URL('../out/drop-the-map/index.html', import.meta.url)));
 });

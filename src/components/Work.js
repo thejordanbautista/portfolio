@@ -3,23 +3,27 @@ import { experience, projects } from '../data/projects';
 import styles from './Work.module.css';
 
 function Project({ project }) {
-  const { href, title, image, logo, description, short, tools, status } = project;
-  const Tag = href ? 'a' : 'div';
+  const { href, demo, title, image, logo, description, short, tools, status } = project;
+  const Tag = href && !demo ? 'a' : 'div';
 
   return (
     <li>
-      <Tag href={href} className={styles.project}>
+      <Tag href={demo ? undefined : href} className={styles.project}>
         <div className={styles.thumbnail}>
           <Image src={image} alt="" fill loading="eager" />
           {logo && <Image className={styles.logo} src={logo} alt="" loading="eager" />}
         </div>
         <div className={styles.summary}>
-          <h4>{title}{href && <span aria-hidden="true">&nbsp;↗</span>}</h4>
+          <h4>
+            {demo ? <a href={href} className={styles.homeLink}>{title}</a> : title}
+            {href && <span aria-hidden="true">&nbsp;↗</span>}
+          </h4>
           <p className={styles.description}>{description}</p>
           <p className={styles.short}>{short}</p>
           <div className={styles.meta}>
             <span className={styles.tools}>{tools}</span>
             {status && <span>{status}</span>}
+            {demo && <a href={demo} className={styles.demo} aria-label={`Try demo for ${title}`}>Try demo</a>}
           </div>
         </div>
       </Tag>

@@ -40,13 +40,26 @@
 .prior { margin-top: 2px; text-wrap: balance; }
 .highlight { font-size: .985rem; color: var(--secondary); margin-top: 12px; text-wrap: pretty; }
 .project {
+  position: relative;
   display: flex;
   align-items: center;
   gap: clamp(14px, 1.6vw, 22px);
   padding-block: 12px;
 }
 .project h4 span { color: var(--muted); font-weight: 400; font-size: .92em; }
-a.project:hover h4, a.project:hover h4 span { color: var(--accent); }
+.homeLink::after { content: ""; position: absolute; inset: 0; }
+.demo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -12px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+.homeLink:hover, a.project:hover h4, a.project:hover h4 span { color: var(--accent); }
 .thumbnail {
   position: relative;
   flex: none;

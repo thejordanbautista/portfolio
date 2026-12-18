@@ -32,10 +32,10 @@ export const experience = [
 export const projects = [
   {
     title: 'Drop The Map',
-    description: 'Describe a map in plain English, refine its layers and share an interactive view.',
-    short: 'Build and edit maps in plain English.',
+    description: 'Map a spreadsheet, draw distance rings and export just the features you need.',
+    short: 'Turn a CSV into an interactive map.',
     tools: 'Next.js, MapLibre, PostgreSQL',
-    status: 'Early access',
+    demo: 'https://drop-the-map-demo.electbuckle8.chatgpt.site/',
     href: 'https://dropthemap.com/',
     image: '/projects/drop-the-map.svg',
   },
