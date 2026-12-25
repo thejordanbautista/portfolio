@@ -12,7 +12,7 @@
 .bar,
 .under,
 .tools,
-.list button {
+.list .jump {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -183,7 +183,7 @@
   border-bottom: 1px solid var(--line);
   overflow-wrap: anywhere;
 }
-.list button {
+.list .jump {
   width: 100%;
   font:
     500 13px/1.35 ui-monospace,
@@ -192,16 +192,16 @@
   min-height: 38px;
   text-align: left;
 }
-.list button > span:first-child {
+.list .jump > span:first-child {
   color: var(--accent);
   font-weight: 650;
 }
-.list button > span + span {
+.list .jump > span + span {
   color: var(--secondary);
   text-align: right;
 }
-.list button:hover span + span,
-.selected button > span + span,
+.list .jump:hover span + span,
+.selected .jump > span + span,
 .page footer a {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -293,4 +293,96 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.actions,
+.fileActions,
+.contrast,
+.contrast span,
+.write form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.actions,
+.fileActions {
+  flex-wrap: wrap;
+  gap: 4px 15px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.actions a,
+.fileActions button {
+  color: var(--secondary);
+  text-underline-offset: 4px;
+}
+.fileActions button {
+  min-height: 36px;
+}
+.fileActions button:hover,
+.actions a:hover {
+  text-decoration: underline;
+}
+.fileActions {
+  margin-bottom: 7px;
+}
+.page button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.contrast {
+  font:
+    500 12px/1.4 ui-monospace,
+    Menlo,
+    monospace;
+  flex-wrap: wrap;
+  margin: 12px 0;
+  gap: 6px 10px;
+}
+.contrast span {
+  gap: 6px;
+}
+.contrast i {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #0003;
+}
+.actions:not(:empty) {
+  margin-top: 5px;
+}
+.actions .fix {
+  background: var(--soft);
+  font-size: 0.84rem;
+  min-height: 35px;
+  padding: 6px 11px;
+  border-radius: 8px;
+}
+.actions .fix:hover {
+  color: var(--paper);
+  background: var(--ink);
+}
+.write[open] {
+  width: 100%;
+}
+.write input {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--paper);
+  min-width: 0;
+  flex: 1;
+  border-radius: 8px;
+  border: 1px solid var(--muted);
+  padding: 8px;
+}
+.write form {
+  padding: 3px 0;
+}
+@media (min-width: 781px) and (min-height: 675px) {
+  .grid section:first-child {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+  }
 }

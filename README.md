@@ -6,7 +6,7 @@
 
 [Try it in your browser](https://jordanbautistalazo.com/accessibility-checker/) · [Install in VS Code](tools/accessibility-checker#vs-code) · [Source and CLI](tools/accessibility-checker)
 
-This site runs the same 23 HTML checks before every deploy. An early scan found an unlabeled search field in my guessing game. The checker now brings those warnings into the editor as you type.
+This site runs the same 30 HTML checks before every deploy. An early scan found an unlabeled search field in my guessing game. The checker now brings those warnings into the editor as you type.
 
 ## Run locally
 

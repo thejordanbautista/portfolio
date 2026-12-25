@@ -1,10 +1,13 @@
 import Head from 'next/head';
 import { useEffect, useRef, useState } from 'react';
-import { check, rules } from '../../tools/accessibility-checker/check.mjs';
+import { check, rules, writeLabel } from '../../tools/accessibility-checker/check.mjs';
 import styles from '../styles/checker.module.css';
 
 const sample = `<main>
   <h1>Get the newsletter</h1>
+  <p style="color:#94a3a0; background:#fff">
+    One email every Friday.
+  </p>
   <img src="postcard.jpg">
   <form>
     <input type="email" placeholder="Email">
@@ -14,6 +17,12 @@ const sample = `<main>
   </form>
 </main>`;
 const fixes = {
+  'range-value': '<div role="slider" aria-label="Volume" aria-valuenow="50" tabindex="0"></div>',
+  'table-headers': '<th id="price" scope="col">Price</th>\n<td headers="price">$20</td>',
+  'table-scope': '<th scope="col">Price</th>',
+  'summary-name': '<details><summary>Shipping options</summary>…</details>',
+  'aria-token': '<div aria-live="polite">Saved</div>',
+  'label-conflict': '<label>City <input></label>\n<label>State <input></label>',
   'label-in-name': '<button aria-label="Save changes">Save</button>',
   'field-label': '<label for="email">Email</label>\n<input type="email" id="email">',
   'control-name': '<button>Subscribe</button>',
@@ -28,12 +37,73 @@ const fixes = {
 };
 const maxBytes = 512 * 1024;
 const pageSize = 30;
-const original = check(sample, { fragment: true });
+const original = check(sample, { fragment: true, fixes: true });
+
+function Action({ issue, apply }) {
+  const { contrast, edit, prompt } = issue;
+  function submit(event) {
+    event.preventDefault();
+    const text = event.currentTarget.elements.wording.value.trim();
+    if (text) apply(prompt, text);
+  }
+  return (
+    <>
+      {contrast && (
+        <div className={styles.contrast}>
+          <span>
+            <i style={{ background: contrast.foreground }} />
+            {contrast.foreground} · {contrast.ratio}:1
+          </span>
+          <span aria-hidden="true">→</span>
+          <span>
+            <i style={{ background: contrast.suggested }} />
+            {contrast.suggested} · {contrast.suggestedRatio}:1
+          </span>
+        </div>
+      )}
+      <div className={styles.actions}>
+        {edit && (
+          <button className={styles.fix} onClick={() => apply(edit)}>
+            {contrast ? 'Apply color' : issue.rule === 'img-alt' ? 'Mark decorative' : edit.title}
+          </button>
+        )}
+        {prompt && (
+          <details className={styles.write}>
+            <summary>{prompt.title}</summary>
+            <form onSubmit={submit}>
+              <input
+                name="wording"
+                aria-label={prompt.title}
+                placeholder={prompt.title}
+                required
+                pattern=".*\S.*"
+                maxLength={500}
+              />
+              <button type="submit" className={styles.fix}>
+                Apply
+              </button>
+            </form>
+          </details>
+        )}
+        {contrast && (
+          <a
+            href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+            target="_blank"
+            rel="noreferrer"
+          >
+            WCAG 1.4.3 ↗
+          </a>
+        )}
+      </div>
+    </>
+  );
+}
 export default function Checker() {
   const [html, setHtml] = useState(sample);
   const [fragment, setFragment] = useState(true);
   const [file, setFile] = useState('example.html');
   const [issues, setIssues] = useState(original);
+  const [history, setHistory] = useState([]);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [limit, setLimit] = useState(pageSize);
@@ -51,7 +121,8 @@ export default function Checker() {
     }
   }
   useEffect(() => () => stop(), []);
-  function change(value, mode = fragment, name = 'snippet.html') {
+  function change(value, mode = fragment, name = 'snippet.html', keepHistory = false) {
+    if (!keepHistory) setHistory([]);
     stop();
     setBusy(false);
     setError('');
@@ -62,8 +133,14 @@ export default function Checker() {
     setSelected(-1);
     setLimit(pageSize);
   }
-  function scan(value = html, mode = fragment) {
+  function type(value, mode = fragment) {
+    change(value, mode, file === 'example.html' ? 'snippet.html' : file);
+    if (!value.trim()) return;
+    job.current = { timer: setTimeout(() => scan(value, mode, false), 450) };
+  }
+  function scan(value = html, mode = fragment, focus = true) {
     stop();
+    setBusy(false);
     setError('');
     setLimit(pageSize);
     setSelected(-1);
@@ -89,7 +166,7 @@ export default function Checker() {
         return;
       }
       setIssues(issues);
-      requestAnimationFrame(() => result.current?.focus());
+      if (focus) requestAnimationFrame(() => result.current?.focus());
     }
     try {
       task.worker = new Worker(new URL('../components/checker.worker.js', import.meta.url), {
@@ -134,20 +211,44 @@ export default function Checker() {
     const position = start + issue.column - 1;
     const end = start + (lines[issue.line - 1]?.length ?? 0);
     input.focus();
-    input.setSelectionRange(position, end);
-    input.scrollTop = Math.max(0, (issue.line - 3) * parseFloat(getComputedStyle(input).lineHeight));
+    const range = issue.edit;
+    if (range && range.end > range.start) input.setSelectionRange(range.start, range.end);
+    else input.setSelectionRange(position, end);
+    const line = html.slice(0, input.selectionStart).split('\n').length;
+    input.scrollTop = Math.max(0, (line - 3) * parseFloat(getComputedStyle(input).lineHeight));
     gutter.current.scrollTop = input.scrollTop;
     setSelected(index);
   }
-  function download() {
-    const data = { files: 1, issues: issues.map((i) => ({ file, ...i })) };
+  function apply(edit, wording) {
+    const { start, end, text } = wording ? writeLabel(html, edit, wording) : edit;
+    const value = html.slice(0, start) + text + html.slice(end);
+    if (new Blob([value]).size > maxBytes) {
+      setError('This edit would exceed 512 KB. Use the CLI for larger files.');
+      return;
+    }
+    setHistory((prev) => [...prev.slice(-9), html]);
+    change(value, fragment, file, true);
+    scan(value, fragment);
+  }
+  function undo() {
+    const value = history.at(-1);
+    setHistory(history.slice(0, -1));
+    change(value, fragment, file, true);
+    scan(value, fragment);
+  }
+  function save(blob, name) {
     const link = document.createElement('a');
-    link.href = URL.createObjectURL(
-      new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),
-    );
-    link.download = 'accessibility-report.json';
+    link.href = URL.createObjectURL(blob);
+    link.download = name;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+  function download() {
+    const data = { files: 1, issues: issues.map(({ edit, prompt, ...issue }) => ({ file, ...issue })) };
+    save(
+      new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),
+      'accessibility-report.json',
+    );
   }
   return (
     <>
@@ -174,8 +275,8 @@ export default function Checker() {
             Accessibility <em>Checker</em>
           </h1>
           <p className={styles.intro}>
-            Paste HTML or open a file. Run up to {Object.keys(rules).length} checks in your browser. Your
-            code stays on this device.
+            {Object.keys(rules).length} checks as you type. Review fixes and save the edited HTML. Your code
+            stays on this device.
           </p>
           <div className={styles.grid}>
             <section aria-label="HTML input">
@@ -224,16 +325,14 @@ export default function Checker() {
                       scan();
                     }
                   }}
-                  onChange={(e) =>
-                    change(e.target.value, fragment, file === 'example.html' ? 'snippet.html' : file)
-                  }
+                  onChange={(e) => type(e.target.value)}
                 />
               </div>
               <div className={styles.under}>
                 <select
                   aria-label="Scan mode"
                   value={fragment ? 'fragment' : 'document'}
-                  onChange={(e) => change(html, e.target.value === 'fragment', file)}
+                  onChange={(e) => type(html, e.target.value === 'fragment')}
                 >
                   <option value="fragment">Snippet</option>
                   <option value="document">Full page</option>
@@ -241,6 +340,24 @@ export default function Checker() {
                 <button className={styles.run} onClick={() => scan()} disabled={busy}>
                   {busy ? 'Checking…' : 'Check HTML'} <span aria-hidden="true">→</span>
                 </button>
+              </div>
+              <div className={styles.fileActions}>
+                <button
+                  disabled={!html.trim() || busy || !!error}
+                  onClick={() =>
+                    save(
+                      new Blob([html], { type: 'text/plain;charset=utf-8' }),
+                      file.replace(/\.html?$/i, '') + '-edited.html',
+                    )
+                  }
+                >
+                  Save HTML ↓
+                </button>
+                {history.length > 0 && (
+                  <button disabled={busy} onClick={undo}>
+                    Undo fix
+                  </button>
+                )}
               </div>
               <p id="mode-help" className={styles.note}>
                 {fragment
@@ -278,7 +395,7 @@ export default function Checker() {
                 <ol className={styles.list}>
                   {issues.slice(0, limit).map((issue, i) => (
                     <li key={i} className={selected === i ? styles.selected : ''}>
-                      <button onClick={() => jump(issue, i)}>
+                      <button className={styles.jump} onClick={() => jump(issue, i)}>
                         <span>{issue.rule}</span>
                         <span>
                           <span className={styles.sr}>Go to </span>Line {issue.line} · Col {issue.column}{' '}
@@ -286,7 +403,8 @@ export default function Checker() {
                         </span>
                       </button>
                       <p>{issue.message}</p>
-                      {fixes[issue.rule] && (
+                      <Action issue={issue} apply={apply} />
+                      {fixes[issue.rule] && !issue.prompt && !issue.edit && (
                         <details>
                           <summary>Example fix</summary>
                           <pre>{fixes[issue.rule]}</pre>
@@ -315,8 +433,8 @@ export default function Checker() {
               </ul>
             </details>
             <p>
-              Static HTML checks can miss issues in the rendered page. Review contrast, keyboard navigation,
-              and the meaning of labels manually.{' '}
+              Contrast checks cover supported inline colors. Verify rendered styles, keyboard navigation and
+              screen reader output manually.{' '}
               <a href="https://www.w3.org/WAI/test-evaluate/">W3C testing guide ↗</a>
             </p>
           </footer>

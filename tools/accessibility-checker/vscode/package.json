@@ -1,8 +1,8 @@
 {
   "name": "accessibility-checker",
   "displayName": "Accessibility Checker for HTML",
-  "description": "Catch missing labels, unnamed controls and broken ARIA references as you edit HTML. Runs locally on pages and fragments.",
-  "version": "0.1.0",
+  "description": "Review contrast, fix labels and catch invalid ARIA states and table headers as you edit HTML. Runs locally on pages and fragments.",
+  "version": "0.2.0",
   "publisher": "thejordanbautista",
   "author": "Jordan Bautista-Lazo",
   "private": true,

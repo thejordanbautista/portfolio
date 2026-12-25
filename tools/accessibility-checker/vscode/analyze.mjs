@@ -11,7 +11,7 @@ export function analyze(source, {mode = 'auto', ignore = []} = {}) {
   const fragment = mode === 'fragment' ||
     (mode === 'auto' && !/^<(?:!doctype\s+html|html|head|body)(?=[\s/>])/i.test(start));
   const valid = Array.isArray(ignore) ? ignore.filter(id => typeof id === 'string' && Object.hasOwn(rules, id)) : [];
-  const findings = check(source, {fragment, ignore: valid});
+  const findings = check(source, {fragment, ignore: valid, fixes: true});
   const notes = [];
   if (!Array.isArray(ignore) || valid.length !== ignore.length) notes.push('Check the rule IDs in htmlAccessibility.ignore.');
   if (findings.length > maxFindings) notes.push('Showing the first 200 of ' + findings.length + ' findings.');
