@@ -2,7 +2,7 @@
 
 Check HTML as you type, see how a color change affects contrast, and fix labels without leaving the editor. The same 30 checks run locally in VS Code, the browser and CI.
 
-**[Try the example](https://jordanbautistalazo.com/accessibility-checker/)** · [Download for VS Code](https://jordanbautistalazo.com/downloads/accessibility-checker.vsix) · [Use the CLI](#command-line) · [Read the rules](check.mjs)
+**[Scan a website](https://jordanbautistalazo.com/accessibility-checker/#url)** · **[Try the example](https://jordanbautistalazo.com/accessibility-checker/)** · [Download for VS Code](https://jordanbautistalazo.com/downloads/accessibility-checker.vsix) · [Use the CLI](#command-line) · [Read the rules](check.mjs)
 
 ![A placeholder-only input triggers field-label. Wrapping the input in an Email label resolves the warning.](preview.svg)
 
@@ -16,7 +16,15 @@ The extension checks open HTML files after a short pause. Quick Fix offers sugge
 
 [Settings, limits and supported files](vscode/README.md) · [Extension source](vscode/extension.mjs)
 
-## Browser
+## Website URL
+
+Enter a public HTTPS address and choose desktop (1440 × 900) or mobile (390 × 844). A fresh Cloudflare browser opens the page, allows JavaScript to run, then checks the rendered document using [axe-core](https://github.com/dequelabs/axe-core). A rule can fail for several elements. Expand it for selectors, explanations and WCAG criteria. **Needs review** lists inconclusive checks, such as text over an image. JSON includes counts and up to five examples per rule.
+
+Only submit public pages. Cloudflare receives the URL and viewport. Omit sign-in links, private paths, query strings and fragments. The scanner does not use your browser cookies, click through dialogs, crawl links or inspect embedded frames. Delayed content, blocked resources and bot protection can change the result. Check focus order, keyboard interactions and screen reader output yourself.
+
+[Deployment, limits and data flow](rendered/README.md)
+
+## Local HTML editor
 
 Paste a snippet or open a local HTML file up to 512 KB. The editor sends the source to a local worker that parses it as text. It never renders the supplied markup. Choose **Full page** to include document language and title. Checks run after a short pause. Use **Check HTML**, Control+Enter or Command+Enter to run immediately. Select a finding to jump to the source. Try **Apply color** on the example, then **Undo fix** to compare. Write the description or label yourself when prompted. **Save HTML** downloads an edited copy. Undo keeps the last ten assisted edits until you type, load another file or change mode. Download JSON for the current scan. Reports include source locations, filenames and referenced IDs.
 

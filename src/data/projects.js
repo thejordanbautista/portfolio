@@ -67,9 +67,9 @@ export const projects = [
   },
   {
     title: 'Accessibility Checker',
-    description: 'Check contrast, fix missing labels and catch broken ARIA references as you write HTML. Runs locally in VS Code, the browser and CI.',
-    short: 'Check HTML in VS Code or your browser.',
-    tools: 'Node.js, parse5',
+    description: 'Scan a live page at desktop or mobile size. Fix contrast and labeling issues locally in the HTML editor or VS Code.',
+    short: 'Check a live URL or fix HTML locally.',
+    tools: 'Node.js, parse5, axe-core',
     status: 'Live',
     href: '/accessibility-checker/',
     image: '/projects/checker.svg',

@@ -1,3 +1,4 @@
+import WebsiteCheck from '../components/WebsiteCheck';
 import Head from 'next/head';
 import { useEffect, useRef, useState } from 'react';
 import { check, rules, writeLabel } from '../../tools/accessibility-checker/check.mjs';
@@ -99,6 +100,17 @@ function Action({ issue, apply }) {
   );
 }
 export default function Checker() {
+  const [website, setWebsite] = useState(false);
+  useEffect(() => {
+    const sync = () => setWebsite(window.location.hash === '#url');
+    sync();
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+  function switchMode(isWebsite) {
+    window.history.replaceState(window.history.state, '', isWebsite ? '#url' : '#html');
+    setWebsite(isWebsite);
+  }
   const [html, setHtml] = useState(sample);
   const [fragment, setFragment] = useState(true);
   const [file, setFile] = useState('example.html');
@@ -256,7 +268,7 @@ export default function Checker() {
         <title>Accessibility Checker · Jordan Bautista-Lazo</title>
         <meta
           name="description"
-          content="Check HTML for accessibility issues in your browser. Jump to the source and download a JSON report."
+          content="Check a live website at desktop or mobile size, or fix accessibility issues in HTML locally."
         />
         <link rel="canonical" href="https://jordanbautistalazo.com/accessibility-checker/" />
       </Head>
@@ -274,170 +286,183 @@ export default function Checker() {
           <h1>
             Accessibility <em>Checker</em>
           </h1>
-          <p className={styles.intro}>
-            {Object.keys(rules).length} checks as you type. Review fixes and save the edited HTML. Your code
-            stays on this device.
-          </p>
-          <div className={styles.grid}>
-            <section aria-label="HTML input">
-              <div className={styles.bar}>
-                <label htmlFor="source">HTML</label>
-                <div className={styles.tools}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      change(sample, true, 'example.html');
-                      scan(sample, true);
-                    }}
-                  >
-                    Load example
-                  </button>
-                  <input
-                    id="upload"
-                    className={styles.file}
-                    type="file"
-                    accept=".html,.htm"
-                    onChange={open}
-                  />
-                  <label htmlFor="upload">Open file</label>
+          <div className={styles.modes} role="group" aria-label="Check accessibility">
+            <button aria-pressed={!website} onClick={() => switchMode(false)}>
+              HTML
+            </button>
+            <button aria-pressed={website} onClick={() => switchMode(true)}>
+              Website URL
+            </button>
+          </div>
+          <div hidden={!website}>
+            <WebsiteCheck save={save} />
+          </div>
+          <div hidden={website}>
+            <p className={styles.intro}>
+              {Object.keys(rules).length} checks as you type. Review fixes and save the edited HTML. Your code
+              stays on this device.
+            </p>
+            <div className={styles.grid}>
+              <section aria-label="HTML input">
+                <div className={styles.bar}>
+                  <label htmlFor="source">HTML</label>
+                  <div className={styles.tools}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        change(sample, true, 'example.html');
+                        scan(sample, true);
+                      }}
+                    >
+                      Load example
+                    </button>
+                    <input
+                      id="upload"
+                      className={styles.file}
+                      type="file"
+                      accept=".html,.htm"
+                      onChange={open}
+                    />
+                    <label htmlFor="upload">Open file</label>
+                  </div>
                 </div>
-              </div>
-              <div className={styles.editor}>
-                <pre ref={gutter} aria-hidden="true">
-                  {lines.map((_, i) => i + 1).join('\n')}
-                </pre>
-                <textarea
-                  id="source"
-                  ref={editor}
-                  wrap="off"
-                  spellCheck="false"
-                  autoCapitalize="off"
-                  autoCorrect="off"
-                  value={html}
-                  placeholder="Paste your HTML here"
-                  aria-describedby="mode-help"
-                  onScroll={(e) => {
-                    gutter.current.scrollTop = e.target.scrollTop;
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
-                      e.preventDefault();
-                      scan();
+                <div className={styles.editor}>
+                  <pre ref={gutter} aria-hidden="true">
+                    {lines.map((_, i) => i + 1).join('\n')}
+                  </pre>
+                  <textarea
+                    id="source"
+                    ref={editor}
+                    wrap="off"
+                    spellCheck="false"
+                    autoCapitalize="off"
+                    autoCorrect="off"
+                    value={html}
+                    placeholder="Paste your HTML here"
+                    aria-describedby="mode-help"
+                    onScroll={(e) => {
+                      gutter.current.scrollTop = e.target.scrollTop;
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                        e.preventDefault();
+                        scan();
+                      }
+                    }}
+                    onChange={(e) => type(e.target.value)}
+                  />
+                </div>
+                <div className={styles.under}>
+                  <select
+                    aria-label="Scan mode"
+                    value={fragment ? 'fragment' : 'document'}
+                    onChange={(e) => type(html, e.target.value === 'fragment')}
+                  >
+                    <option value="fragment">Snippet</option>
+                    <option value="document">Full page</option>
+                  </select>
+                  <button className={styles.run} onClick={() => scan()} disabled={busy}>
+                    {busy ? 'Checking…' : 'Check HTML'} <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+                <div className={styles.fileActions}>
+                  <button
+                    disabled={!html.trim() || busy || !!error}
+                    onClick={() =>
+                      save(
+                        new Blob([html], { type: 'text/plain;charset=utf-8' }),
+                        file.replace(/\.html?$/i, '') + '-edited.html',
+                      )
                     }
-                  }}
-                  onChange={(e) => type(e.target.value)}
-                />
-              </div>
-              <div className={styles.under}>
-                <select
-                  aria-label="Scan mode"
-                  value={fragment ? 'fragment' : 'document'}
-                  onChange={(e) => type(html, e.target.value === 'fragment')}
-                >
-                  <option value="fragment">Snippet</option>
-                  <option value="document">Full page</option>
-                </select>
-                <button className={styles.run} onClick={() => scan()} disabled={busy}>
-                  {busy ? 'Checking…' : 'Check HTML'} <span aria-hidden="true">→</span>
-                </button>
-              </div>
-              <div className={styles.fileActions}>
-                <button
-                  disabled={!html.trim() || busy || !!error}
-                  onClick={() =>
-                    save(
-                      new Blob([html], { type: 'text/plain;charset=utf-8' }),
-                      file.replace(/\.html?$/i, '') + '-edited.html',
-                    )
-                  }
-                >
-                  Save HTML ↓
-                </button>
-                {history.length > 0 && (
-                  <button disabled={busy} onClick={undo}>
-                    Undo fix
+                  >
+                    Save HTML ↓
+                  </button>
+                  {history.length > 0 && (
+                    <button disabled={busy} onClick={undo}>
+                      Undo fix
+                    </button>
+                  )}
+                </div>
+                <p id="mode-help" className={styles.note}>
+                  {fragment
+                    ? 'Snippet mode skips the page title and document language.'
+                    : 'Full page mode checks the page title and document language.'}
+                </p>
+                {error && (
+                  <p role="alert" className={styles.error}>
+                    {error}
+                  </p>
+                )}
+              </section>
+              <section aria-label="Scan results">
+                <div className={styles.bar}>
+                  <h2 ref={result} tabIndex={-1} aria-live="polite">
+                    {issues === null
+                      ? busy
+                        ? 'Checking…'
+                        : 'Results'
+                      : issues.length === 0
+                        ? 'No findings'
+                        : issues.length + ' finding' + (issues.length === 1 ? '' : 's')}
+                  </h2>
+                  {issues !== null && <button onClick={download}>Download JSON ↓</button>}
+                </div>
+                {issues === null && !busy && (
+                  <p className={styles.message}>Check the current HTML to see results.</p>
+                )}
+                {issues?.length === 0 && (
+                  <p className={styles.message}>
+                    No issues found by these checks. Next, try the page using a keyboard and a screen reader.
+                  </p>
+                )}
+                {issues?.length > 0 && (
+                  <ol className={styles.list}>
+                    {issues.slice(0, limit).map((issue, i) => (
+                      <li key={i} className={selected === i ? styles.selected : ''}>
+                        <button className={styles.jump} onClick={() => jump(issue, i)}>
+                          <span>{issue.rule}</span>
+                          <span>
+                            <span className={styles.sr}>Go to </span>Line {issue.line} · Col {issue.column}{' '}
+                            <span aria-hidden="true">↖</span>
+                          </span>
+                        </button>
+                        <p>{issue.message}</p>
+                        <Action issue={issue} apply={apply} />
+                        {fixes[issue.rule] && !issue.prompt && !issue.edit && (
+                          <details>
+                            <summary>Example fix</summary>
+                            <pre>{fixes[issue.rule]}</pre>
+                          </details>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                )}
+                {issues?.length > limit && (
+                  <button className={styles.more} onClick={() => setLimit(limit + pageSize)}>
+                    Show more findings
                   </button>
                 )}
-              </div>
-              <p id="mode-help" className={styles.note}>
-                {fragment
-                  ? 'Snippet mode skips the page title and document language.'
-                  : 'Full page mode checks the page title and document language.'}
-              </p>
-              {error && (
-                <p role="alert" className={styles.error}>
-                  {error}
-                </p>
-              )}
-            </section>
-            <section aria-label="Scan results">
-              <div className={styles.bar}>
-                <h2 ref={result} tabIndex={-1} aria-live="polite">
-                  {issues === null
-                    ? busy
-                      ? 'Checking…'
-                      : 'Results'
-                    : issues.length === 0
-                      ? 'No findings'
-                      : issues.length + ' finding' + (issues.length === 1 ? '' : 's')}
-                </h2>
-                {issues !== null && <button onClick={download}>Download JSON ↓</button>}
-              </div>
-              {issues === null && !busy && (
-                <p className={styles.message}>Check the current HTML to see results.</p>
-              )}
-              {issues?.length === 0 && (
-                <p className={styles.message}>
-                  No issues found by these checks. Next, try the page using a keyboard and a screen reader.
-                </p>
-              )}
-              {issues?.length > 0 && (
-                <ol className={styles.list}>
-                  {issues.slice(0, limit).map((issue, i) => (
-                    <li key={i} className={selected === i ? styles.selected : ''}>
-                      <button className={styles.jump} onClick={() => jump(issue, i)}>
-                        <span>{issue.rule}</span>
-                        <span>
-                          <span className={styles.sr}>Go to </span>Line {issue.line} · Col {issue.column}{' '}
-                          <span aria-hidden="true">↖</span>
-                        </span>
-                      </button>
-                      <p>{issue.message}</p>
-                      <Action issue={issue} apply={apply} />
-                      {fixes[issue.rule] && !issue.prompt && !issue.edit && (
-                        <details>
-                          <summary>Example fix</summary>
-                          <pre>{fixes[issue.rule]}</pre>
-                        </details>
-                      )}
+              </section>
+            </div>
+            <footer>
+              <details>
+                <summary>What does it check?</summary>
+                <ul>
+                  {Object.entries(rules).map(([key, value]) => (
+                    <li key={key}>
+                      <code>{key}</code> {value}
                     </li>
                   ))}
-                </ol>
-              )}
-              {issues?.length > limit && (
-                <button className={styles.more} onClick={() => setLimit(limit + pageSize)}>
-                  Show more findings
-                </button>
-              )}
-            </section>
+                </ul>
+              </details>
+              <p>
+                Contrast checks cover supported inline colors. Verify rendered styles, keyboard navigation and
+                screen reader output manually.{' '}
+                <a href="https://www.w3.org/WAI/test-evaluate/">W3C testing guide ↗</a>
+              </p>
+            </footer>
           </div>
-          <footer>
-            <details>
-              <summary>What does it check?</summary>
-              <ul>
-                {Object.entries(rules).map(([key, value]) => (
-                  <li key={key}>
-                    <code>{key}</code> {value}
-                  </li>
-                ))}
-              </ul>
-            </details>
-            <p>
-              Contrast checks cover supported inline colors. Verify rendered styles, keyboard navigation and
-              screen reader output manually.{' '}
-              <a href="https://www.w3.org/WAI/test-evaluate/">W3C testing guide ↗</a>
-            </p>
-          </footer>
         </div>
       </main>
     </>

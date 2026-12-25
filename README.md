@@ -4,9 +4,9 @@
 
 ## Accessibility Checker
 
-[Try it in your browser](https://jordanbautistalazo.com/accessibility-checker/) · [Install in VS Code](tools/accessibility-checker#vs-code) · [Source and CLI](tools/accessibility-checker)
+[Scan a live page](https://jordanbautistalazo.com/accessibility-checker/#url) · [Check HTML](https://jordanbautistalazo.com/accessibility-checker/) · [Install in VS Code](tools/accessibility-checker#vs-code) · [Source and CLI](tools/accessibility-checker)
 
-This site runs the same 30 HTML checks before every deploy. An early scan found an unlabeled search field in my guessing game. The checker now brings those warnings into the editor as you type.
+The URL scanner runs axe-core in a fresh Cloudflare browser at desktop or mobile size. Pasted HTML stays on your device. This site runs the same 30 HTML checks before every deploy. An early scan found an unlabeled search field in my guessing game. The checker now brings those warnings into the editor as you type.
 
 ## Run locally
 

@@ -386,3 +386,138 @@
     align-self: start;
   }
 }
+
+.modes {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 13px;
+  background: var(--soft);
+  margin: 10px 0 20px;
+}
+.modes button {
+  padding: 9px 18px;
+  color: var(--secondary);
+  font-size: 0.94rem;
+  font-weight: 600;
+  border-radius: 10px;
+}
+.modes [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.website {
+  max-width: 900px;
+  overflow-wrap: anywhere;
+}
+.website form {
+  margin: 8px 0 24px;
+}
+.website label,
+.group h3 {
+  font-weight: 620;
+  font-size: 1.1rem;
+  letter-spacing: -0.025em;
+}
+.address {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  margin: 10px 0;
+}
+.address input,
+.address select {
+  font: inherit;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  padding: 12px;
+  min-width: 0;
+}
+.address input::placeholder {
+  color: var(--muted);
+}
+.website footer {
+  margin-top: 42px;
+  max-width: 76ch;
+}
+.report .bar h2 {
+  font-size: clamp(1.2rem, 3vw, 1.7rem);
+}
+.group {
+  margin-top: 28px;
+}
+.group h3 {
+  margin-bottom: 10px;
+}
+.group .list li {
+  padding: 0;
+}
+.group .list summary {
+  font-size: 1rem;
+  padding: 16px 0;
+  color: var(--ink);
+}
+.group summary span {
+  display: inline-block;
+  font-size: 0.87rem;
+  color: var(--secondary);
+  margin-left: 10px;
+}
+.ruleMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  color: var(--secondary);
+  font-size: 0.9rem;
+}
+.ruleMeta span:first-letter {
+  text-transform: uppercase;
+}
+.ruleMeta a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.case {
+  border-radius: 10px;
+  background: var(--soft);
+  padding: 16px;
+  margin: 14px 0;
+}
+.case code {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.case p {
+  white-space: pre-line;
+  margin-top: 6px;
+}
+.group .list .note {
+  margin-bottom: 12px;
+}
+@media (max-width: 700px) {
+  .address {
+    grid-template-columns: 1fr 1fr;
+  }
+  .address input {
+    grid-column: 1/-1;
+  }
+  .address select {
+    padding: 8px;
+  }
+  .address .run span {
+    display: none;
+  }
+}
+@media (max-width: 410px) {
+  .address {
+    grid-template-columns: 1fr;
+  }
+  .address select {
+    min-height: 46px;
+  }
+}
+.group .tip {
+  margin-top: 12px;
+}

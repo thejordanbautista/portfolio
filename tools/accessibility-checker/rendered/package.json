@@ -1,0 +1,11 @@
+{
+  "name": "accessibility-checker-rendered",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "axe-core": "4.14.1"
+  }
+}
